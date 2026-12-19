@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# No indexar endpoints de backend
+Disallow: /api/
+
+Sitemap: https://kriterix.pages.dev/sitemap.xml

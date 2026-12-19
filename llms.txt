@@ -1,0 +1,16 @@
+# KRITERIX
+
+> Simulador web gratuito e independiente de cultura general, lectura rápida y control emocional bajo reloj (50 preguntas × 30 segundos), creado por Jonathan Maximiliano Flores en Argentina (`es-AR`).
+
+## Qué ofrece KRITERIX
+- Banco de preguntas verificadas en 7 ejes: Constitución y Ley 25.520, Geografía, Historia Argentina, Geopolítica y Organismos, Cultura/Ciencia/Economía, Inteligencia/OPSEC y Lógica/Sesgos.
+- Entrenamiento psicológico integrado: Radiografía Psicológica, Cazador de trampas (15s), respiración táctica 4-4-4-4 y dilemas situacionales (SJT).
+- Modo offline (PWA) y Coach de Voz IA.
+
+## Enlaces principales
+- Aplicación web: https://kriterix.pages.dev/
+- Autor (LinkedIn): https://www.linkedin.com/in/jnthnflrs/
+- Licencia: MIT (Código abierto)
+
+## Aclaración
+KRITERIX es una herramienta educativa independiente. No tiene vínculo con organismos oficiales ni contiene preguntas reales de exámenes.

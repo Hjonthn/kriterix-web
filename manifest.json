@@ -1,0 +1,3 @@
+{ "name": "KRITERIX · Simulador bajo Reloj", "short_name": "KRITERIX", "description": "Simulador gratuito de cultura general, lectura crítica y control emocional bajo reloj (50 preguntas × 30s).", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait-primary", "background_color": "#0E131D", "theme_color": "#0E131D", "lang": "es-AR", "icons": 
+"src":"./favicon.jpg","sizes":"512x512","type":"image/jpeg","purpose":"anymaskable"
+ }

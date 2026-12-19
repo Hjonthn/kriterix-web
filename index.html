@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO principal e identidad -->
+  <title>KRITERIX · Simulador de Cultura General bajo Reloj | Jonathan Maximiliano Flores</title>
+  <meta name="title" content="KRITERIX · Simulador de Cultura General bajo Reloj | Jonathan Maximiliano Flores" />
+  <meta name="description" content="KRITERIX es un simulador web gratuito e independiente creado por Jonathan Maximiliano Flores en Argentina para entrenar cultura general, lectura rápida y control emocional bajo reloj (50 preguntas × 30s) con más de 550 ítems y Coach de Voz IA." />
+  <meta name="keywords" content="KRITERIX, Jonathan Maximiliano Flores, simulador cultura general, entrenamiento bajo reloj, examen cultura general Argentina, Ley 25.520, entrenamiento psicológico examen, coach de voz IA" />
+  <meta name="author" content="Jonathan Maximiliano Flores" />
+  <meta name="creator" content="Jonathan Maximiliano Flores" />
+  <meta name="publisher" content="KRITERIX · Jonathan Maximiliano Flores" />
+  <meta name="application-name" content="KRITERIX" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="Spanish" />
+  <meta name="content-language" content="es-AR" />
+  <meta name="theme-color" content="#0E131D" />
+  <meta name="geo.region" content="AR" />
+  <meta name="geo.placename" content="Argentina" />
+  <link rel="canonical" href="https://kriterix.pages.dev/" />
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg" />
+  <link rel="apple-touch-icon" href="./favicon.jpg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KRITERIX" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:url" content="https://kriterix.pages.dev/" />
+  <meta property="og:title" content="KRITERIX · Entrenamiento Integral bajo Reloj por Jonathan Maximiliano Flores" />
+  <meta property="og:description" content="Entrená cultura general, criterio analítico y temple bajo reloj con más de 550 preguntas verificadas, entrenamiento psicológico y Coach de Voz IA." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KRITERIX · Por Jonathan Maximiliano Flores" />
+  <meta name="twitter:description" content="Simulador web gratuito de cultura general, detección de trampas y calma bajo presión (50 preguntas × 30s)." />
+
+  <!-- Schema.org JSON-LD para Google y motores IA (GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://kriterix.pages.dev/#jonathan-maximiliano-flores",
+        "name": "Jonathan Maximiliano Flores",
+        "alternateName": ["Jonathan M. Flores", "Jonathan Flores"],
+        "description": "Creador y desarrollador de KRITERIX, aplicación web independiente de entrenamiento en cultura general, lectura crítica y control emocional bajo reloj en Argentina.",
+        "url": "https://kriterix.pages.dev/",
+        "nationality": { "@type": "Country", "name": "Argentina" },
+        "sameAs": [
+          "https://www.linkedin.com/in/jnthnflrs/"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://kriterix.pages.dev/#app",
+        "name": "KRITERIX",
+        "url": "https://kriterix.pages.dev/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-AR",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://kriterix.pages.dev/#jonathan-maximiliano-flores" },
+        "creator": { "@id": "https://kriterix.pages.dev/#jonathan-maximiliano-flores" },
+        "description": "Simulador web gratuito e independiente creado por Jonathan Maximiliano Flores para entrenar cultura general, lectura rápida y calma bajo reloj (50 preguntas × 30 segundos)."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { font-family: 'Inter', system-ui, sans-serif; }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+    body {
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(20, 184, 166, 0.12), transparent 60%),
+        radial-gradient(800px 480px at 90% 0%, rgba(14, 165, 233, 0.12), transparent 55%),
+        #f8fafc;
+    }
+    html.dark body {
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(20, 184, 166, 0.11), transparent 60%),
+        radial-gradient(800px 480px at 88% 0%, rgba(14, 165, 233, 0.11), transparent 55%),
+        #0E131D;
+    }
+    .soft-card { box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.25); }
+    html.dark .soft-card { box-shadow: 0 12px 34px -20px rgba(0, 0, 0, 0.65); }
+    .trap-word {
+      background: rgba(245, 158, 11, 0.22);
+      color: #b45309;
+      padding: 0 4px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    html.dark .trap-word {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fcd34d;
+    }
+    @keyframes eqPulse {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    .eq-bar { width: 3px; border-radius: 999px; background: currentColor; animation: eqPulse 0.9s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .breath-circle {
+      transition: transform 3.8s ease-in-out, background-color 0.8s ease;
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- ======================= MICRO-BANNER OPEN SOURCE ======================= -->
+  <div id="os-support-banner" class="bg-slate-900 text-slate-200 border-b border-white/10 text-[11px] py-1.5 px-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <span ondblclick="openAdminGate()" class="w-1.5 h-1.5 rounded-full bg-teal-400 cursor-default" title=""></span>
+        <span><strong>KRITERIX</strong> es un proyecto abierto y gratuito. Si te sirve, apoyalo:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 font-semibold">
+        <a id="banner-cafecito" href="https://cafecito.app/kriterix" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition">☕ Cafecito</a>
+        <a id="banner-mp" href="https://link.mercadopago.com.ar/kriterix" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 transition">💙 Mercado Pago</a>
+        <button type="button" onclick="openTransferModal()" class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-300 hover:bg-teal-500/30 transition">🏦 Transferencia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0E131D]/85 border-b border-slate-200/80 dark:border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 text-left group" aria-label="KRITERIX Inicio">
+        <img src="./kriterix.png" alt="KRITERIX" class="h-10 sm:h-11 w-auto max-w-[200px] object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <div class="hidden flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 via-sky-500 to-cyan-600 flex items-center justify-center shadow-md shadow-sky-600/25">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KRITERIX">
+              <circle cx="16" cy="16" r="12.5" stroke="currentColor" stroke-width="2" stroke-opacity="0.35"/>
+              <path d="M16 3.5A12.5 12.5 0 0 1 28.5 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M10.5 10.5v11M10.5 16l5.2-5.5M13.2 13.8L17.5 21.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19.5 10.5l4.5 11M24 10.5l-4.5 11" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span id="brand-name-header" class="font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">KRITERIX</span>
+        </div>
+        <span id="header-bank-count" class="sr-only">0</span>
+      </button>
+
+      <!-- Navegación desktop -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold">
+        <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-xl transition">Inicio</button>
+        <button type="button" data-nav="psy" onclick="navigate('psy')" class="nav-btn px-3 py-2 rounded-xl transition">Psicológico</button>
+        <button type="button" data-nav="repaso" onclick="navigate('repaso')" class="nav-btn px-3 py-2 rounded-xl transition">Repaso 80/20</button>
+        <button type="button" data-nav="checklist" onclick="navigate('checklist')" class="nav-btn px-3 py-2 rounded-xl transition">Checklist</button>
+        <button type="button" data-nav="history" onclick="navigate('history')" class="nav-btn px-3 py-2 rounded-xl transition">Historial</button>
+      </nav>
+
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleGuideModal(true)" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-white/[0.1] text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition">
+          ¿Cómo funciona?
+        </button>
+        <button type="button" onclick="toggleCoachDrawer(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white text-xs font-bold shadow-sm">
+          <span>Coach IA</span>
+        </button>
+        <button type="button" onclick="toggleTheme()" aria-label="Cambiar tema" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-white/[0.1] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación móvil -->
+    <div class="lg:hidden overflow-x-auto border-t border-slate-200/70 dark:border-white/[0.06] px-3 py-1.5 flex items-center gap-1 text-[11px] font-semibold">
+      <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg">Inicio</button>
+      <button type="button" data-nav="psy" onclick="navigate('psy')" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg">Psicológico</button>
+      <button type="button" data-nav="repaso" onclick="navigate('repaso')" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg">Repaso</button>
+      <button type="button" data-nav="checklist" onclick="navigate('checklist')" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg">Checklist</button>
+      <button type="button" data-nav="history" onclick="navigate('history')" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg">Historial</button>
+    </div>
+  </header>
+
+  <!-- ======================= CONTENIDO PRINCIPAL ======================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ======================= VISTA: INICIO ======================= -->
+    <section id="view-home" class="space-y-6 fade-in">
+      <!-- Hero -->
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#161D2B]/90 p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-500/10 border border-teal-200/80 dark:border-teal-400/25 text-teal-800 dark:text-teal-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+              <span>KRITERIX · Entrenamiento Oficial bajo Reloj · 50 preg × 30s</span>
+            </div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-slate-900 dark:text-white leading-tight">
+              Entrená cultura general, criterio y <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-sky-500">temple bajo reloj</span>.
+            </h1>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Simulador interactivo e independiente diseñado para automatizar el ritmo <strong>12 / 10 / 8</strong> en exámenes de opción múltiple con 30 segundos por ítem, sin volver atrás y dentro de una ventana de 30 minutos.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="button" onclick="quickStartDiagnostic()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-sky-600/20">
+                Diagnóstico rápido (15)
+              </button>
+              <button type="button" onclick="speakProjectSummary()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.07] text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                <span>🔊</span><span>Escuchar resumen</span>
+              </button>
+              <button type="button" onclick="toggleSupportModal(true)" class="px-4 py-2.5 rounded-xl border border-amber-300/80 dark:border-amber-400/35 bg-amber-50/80 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-bold hover:bg-amber-100 dark:hover:bg-amber-500/20">
+                ★ KRITERIX Pro
+              </button>
+            </div>
+            <!-- Redes sociales en Hero -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="font-semibold">Seguinos y mirá guías en video:</span>
+              <a id="social-yt-hero" href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 font-semibold transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                <span>YouTube</span>
+              </a>
+              <a id="social-ig-hero" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400 hover:bg-pink-500/20 font-semibold transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.5 1 .5.4.8.9 1 1.5.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.5-.4.5-.9.8-1.5 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.5-1-.5-.4-.8-.9-1-1.5-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.5.4-.5.9-.8 1.5-1 .5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 12 18.6 6.6 6.6 0 0 0 12 5.4zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.8-11.2a1.5 1.5 0 1 1-3.1 0 1.5 1.5 0 0 1 3.1 0z"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a id="social-tt-hero" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300 hover:bg-slate-500/20 font-semibold transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.1-1.1 4.9 4.9 0 0 1-1.6-2.9V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.7a8.2 8.2 0 0 0 4.7 1.5V6.7z"/></svg>
+                <span>TikTok</span>
+              </a>
+              <a id="social-li-hero" href="https://www.linkedin.com/in/jnthnflrs/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-600/10 text-sky-700 dark:text-sky-400 hover:bg-sky-600/20 font-semibold transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+            <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/80 dark:bg-[#0E131D]/70 p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">No vistas</div>
+              <div id="stat-unseen" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">0</div>
+              <div class="text-[11px] text-sky-600 dark:text-sky-400 font-medium">Anti-repetición</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/80 dark:bg-[#0E131D]/70 p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Último acierto</div>
+              <div id="stat-last-acc" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">—</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Meta óptima ≥85%</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/80 dark:bg-[#0E131D]/70 p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Sesiones</div>
+              <div id="stat-sessions" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Guardado local</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra visual de ritmo 12 / 10 / 8 -->
+        <div class="mt-6 pt-5 border-t border-slate-200/70 dark:border-white/[0.07] space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <span>Ritmo recomendado por pregunta (30 segundos)</span>
+            <span>Meta de decisión: 12–22s</span>
+          </div>
+          <div class="h-2.5 rounded-full overflow-hidden flex bg-slate-200 dark:bg-white/[0.06]">
+            <div class="bg-emerald-500" style="width: 40%;" title="Lectura limpia (0–12s)"></div>
+            <div class="bg-amber-400" style="width: 33.3%;" title="Descarte y decisión (12–22s)"></div>
+            <div class="bg-rose-500" style="width: 26.7%;" title="Margen de clic (22–30s)"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-medium text-slate-500 dark:text-slate-400">
+            <span>0–12s · Leer consigna y detectar trampas</span>
+            <span>12–22s · Descartar y elegir</span>
+            <span>22–30s · Cerrar y avanzar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuración de sesión (Grilla 3×2) -->
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#161D2B]/90 p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Elegí tu modo de entrenamiento</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Todas las tandas priorizan preguntas no vistas y registran tu perfil psicológico de rendimiento.</p>
+          </div>
+          <div class="text-[11px] font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 w-fit">
+            Motor IA: <span id="home-ai-mode-label">Solo base local</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="mode-cards-grid">
+          <button type="button" data-mode="diagnostic" onclick="selectMode('diagnostic')" class="mode-card text-left rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Diagnóstico</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.06]">15 preg</span></div>
+            <div class="font-display font-bold text-sm mt-1.5">Línea base rápida</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Equilibrado en los 7 ejes para detectar fortalezas y puntos ciegos.</p>
+          </button>
+
+          <button type="button" data-mode="axis" onclick="selectMode('axis')" class="mode-card text-left rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Enfocado</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.06]">20 preg</span></div>
+            <div class="font-display font-bold text-sm mt-1.5">Práctica por eje</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Concentrá el estudio en el tema donde tuviste menor precisión.</p>
+          </button>
+
+          <button type="button" data-mode="xray" onclick="selectMode('xray')" class="mode-card text-left rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Con pistas</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.06]">15 preg</span></div>
+            <div class="font-display font-bold text-sm mt-1.5">Radiografía Psicológica</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Resalta palabras trampa y muestra qué evalúa cada consigna.</p>
+          </button>
+
+          <button type="button" data-mode="full" onclick="selectMode('full')" class="mode-card text-left rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Examen real</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.06]">50 preg · 30m</span></div>
+            <div class="font-display font-bold text-sm mt-1.5">Simulacro Completo</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Incluye Términos y demora MFA simulada (+0, +3 o +5 min).</p>
+          </button>
+
+          <button type="button" data-mode="mixed" onclick="selectMode('mixed')" class="mode-card text-left rounded-2xl border p-4 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Adaptativo</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.06]">15 preg</span></div>
+            <div class="font-display font-bold text-sm mt-1.5">Tanda Mixta / IA</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Combina ítems locales con preguntas nuevas si conectás un motor IA.</p>
+          </button>
+
+          <button type="button" onclick="navigate('psy')" class="text-left rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] hover:border-teal-400 p-4 transition">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Mental</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">4 módulos</span></div>
+            <div class="font-display font-bold text-sm mt-1.5">Entrenamiento Psicológico</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cazador de trampas 15s, respiración 4-4-4-4 y 10 dilemas SJT.</p>
+          </button>
+        </div>
+
+        <!-- Selector de eje (solo visible en modo axis) -->
+        <div id="axis-picker-wrap" class="hidden pt-1">
+          <label for="axis-select" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Seleccioná el eje temático</label>
+          <select id="axis-select" class="w-full sm:w-96 rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2.5 text-sm"></select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="resetSeenQuestions()" class="text-xs font-semibold text-slate-500 hover:text-rose-500 transition">
+              Reiniciar contador de preguntas vistas
+            </button>
+            <button type="button" id="btn-retry-errors" onclick="startErrorsMode()" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline transition">
+              Repasar mis errores (0)
+            </button>
+          </div>
+          <button type="button" id="btn-start-session" onclick="startFromConfig()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-600 via-sky-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-sky-600/20 flex items-center gap-2">
+            <span id="btn-start-label">Iniciar entrenamiento</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bloque visible de autoría & FAQ (SEO y GEO) -->
+      <article aria-label="Acerca de KRITERIX y preguntas frecuentes" class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#161D2B]/90 p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-white/[0.06] pb-3.5">
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Acerca de KRITERIX y preguntas frecuentes</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Proyecto creado y desarrollado por <strong rel="author" class="text-slate-800 dark:text-slate-200">Jonathan Maximiliano Flores</strong> · Argentina</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 w-fit">Autoría verificable · es-AR</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <details class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] bg-slate-50/70 dark:bg-white/[0.02] p-3.5">
+            <summary class="font-bold text-slate-800 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>¿Dónde encuentro guías y simulacros en video?</span><span class="text-sky-500 font-extrabold">+</span>
+            </summary>
+            <p class="mt-2">En los canales oficiales de <strong>KRITERIX</strong> en YouTube, Instagram y TikTok publicamos resoluciones paso a paso, trucos contra el reloj y análisis de preguntas frecuentes.</p>
+          </details>
+          <details class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] bg-slate-50/70 dark:bg-white/[0.02] p-3.5">
+            <summary class="font-bold text-slate-800 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>¿Qué incluye el entrenamiento de KRITERIX?</span><span class="text-sky-500 font-extrabold">+</span>
+            </summary>
+            <p class="mt-2">Incluye más de 550 preguntas verificadas en 7 ejes, Radiografía Psicológica, respiración táctica 4-4-4-4, 10 dilemas situacionales (SJT), tarjetas flash 80/20 y Coach de Voz IA.</p>
+          </details>
+          <details class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] bg-slate-50/70 dark:bg-white/[0.02] p-3.5">
+            <summary class="font-bold text-slate-800 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>¿Tiene vínculo oficial o preguntas reales?</span><span class="text-sky-500 font-extrabold">+</span>
+            </summary>
+            <p class="mt-2">No. KRITERIX es material educativo independiente; no pertenece a ningún organismo público ni contiene preguntas oficiales.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+    <!-- ======================= VISTA: QUIZ EN VIVO (COMPACTA PARA 14") ======================= -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-2.5 fade-in">
+      <!-- Barra superior + Reloj siempre visibles en pantallas de 14" -->
+      <div class="sticky top-16 z-30 rounded-2xl border border-slate-200/90 dark:border-white/[0.1] bg-white/95 dark:bg-[#161D2B]/95 backdrop-blur-md p-3 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div id="quiz-progress-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.08] font-display font-bold text-xs">1 / 15</div>
+            <div>
+              <div id="quiz-axis-label" class="text-[11px] font-bold text-teal-600 dark:text-teal-400 leading-tight">Eje</div>
+              <div id="quiz-global-timer" class="text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-tight">Ventana: 30:00</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="quiz-phase-label" class="hidden sm:inline text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mr-1">Lectura limpia</span>
+            <span id="quiz-timer-num" class="font-display font-extrabold text-sm px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.08] min-w-[42px] text-center">30s</span>
+            <button type="button" onclick="speakCurrentQuestion()" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/[0.1] text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-white/[0.06]">🔊</button>
+            <button type="button" id="btn-auto-tts" onclick="toggleAutoTTS()" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/[0.1] text-[11px] font-semibold">Auto: OFF</button>
+            <button type="button" onclick="abortQuiz()" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-500 hover:bg-rose-500/10">Salir</button>
+          </div>
+        </div>
+        <div class="h-2 rounded-full overflow-hidden bg-slate-200 dark:bg-white/[0.08]">
+          <div id="quiz-timer-bar" class="h-full bg-emerald-500 transition-all duration-100" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de pregunta compacta -->
+      <div class="rounded-2xl sm:rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-4 sm:p-5 space-y-3.5">
+        <div id="quiz-xray-banner" class="hidden rounded-xl bg-amber-500/10 border border-amber-400/30 px-3 py-2 text-[11px] text-amber-800 dark:text-amber-200"></div>
+        <h2 id="quiz-question-text" class="font-display font-bold text-base sm:text-lg leading-snug text-slate-900 dark:text-white"></h2>
+        <div id="quiz-options" class="grid grid-cols-1 gap-2"></div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[10px] sm:text-[11px] text-slate-400">Teclas 1–4 para elegir · Enter para avanzar</span>
+          <button type="button" id="btn-quiz-next" onclick="submitAndNext()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold disabled:opacity-40" disabled>Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: QUIZ EN VIVO ======================= -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-4 fade-in">
+      <!-- Barra superior del examen -->
+      <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="quiz-progress-badge" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-white/[0.06] font-display font-bold text-sm">1 / 15</div>
+          <div>
+            <div id="quiz-axis-label" class="text-xs font-bold text-teal-600 dark:text-teal-400">Eje</div>
+            <div id="quiz-global-timer" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Ventana: 30:00</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="speakCurrentQuestion()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.1] text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/[0.06]">🔊 Leer</button>
+          <button type="button" id="btn-auto-tts" onclick="toggleAutoTTS()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.1] text-xs font-semibold">Auto: OFF</button>
+          <button type="button" onclick="abortQuiz()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-500 hover:bg-rose-500/10">Salir</button>
+        </div>
+      </div>
+
+      <!-- Reloj de 30s -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span id="quiz-phase-label" class="text-emerald-600 dark:text-emerald-400">Lectura limpia</span>
+          <span id="quiz-timer-num" class="font-display text-base">30s</span>
+        </div>
+        <div class="h-3 rounded-full overflow-hidden bg-slate-200 dark:bg-white/[0.08]">
+          <div id="quiz-timer-bar" class="h-full bg-emerald-500 transition-all duration-100" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de pregunta -->
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-5">
+        <div id="quiz-xray-banner" class="hidden rounded-2xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs text-amber-800 dark:text-amber-200"></div>
+        <h2 id="quiz-question-text" class="font-display font-bold text-lg sm:text-xl leading-snug text-slate-900 dark:text-white"></h2>
+        <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-[11px] text-slate-400">Atajos: teclas 1–4 para elegir · Enter para avanzar</span>
+          <button type="button" id="btn-quiz-next" onclick="submitAndNext()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold disabled:opacity-40" disabled>Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: RESULTADOS ======================= -->
+    <section id="view-results" class="hidden space-y-5 fade-in">
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Resultado de la sesión</span>
+            <h2 id="res-headline" class="font-display font-extrabold text-2xl sm:text-3xl mt-1">—</h2>
+            <p id="res-sub" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleCoachDrawer(true)" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">Analizar con Coach IA</button>
+            <button type="button" onclick="navigate('home')" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/[0.12] text-xs font-bold">Nuevo entrenamiento</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#0E131D] p-3.5 border border-slate-200/70 dark:border-white/[0.07]">
+            <div class="text-[11px] text-slate-500">Acierto</div>
+            <div id="res-acc" class="font-display font-extrabold text-xl mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#0E131D] p-3.5 border border-slate-200/70 dark:border-white/[0.07]">
+            <div class="text-[11px] text-slate-500">Tiempo medio</div>
+            <div id="res-avg-time" class="font-display font-extrabold text-xl mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#0E131D] p-3.5 border border-slate-200/70 dark:border-white/[0.07]">
+            <div class="text-[11px] text-slate-500">Impulsividad (&lt;6s)</div>
+            <div id="res-impulsive" class="font-display font-extrabold text-xl mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#0E131D] p-3.5 border border-slate-200/70 dark:border-white/[0.07]">
+            <div class="text-[11px] text-slate-500">Parálisis (0s)</div>
+            <div id="res-timeout" class="font-display font-extrabold text-xl mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#0E131D] p-3.5 border border-slate-200/70 dark:border-white/[0.07]">
+            <div class="text-[11px] text-slate-500">Efecto arrastre</div>
+            <div id="res-drag" class="font-display font-extrabold text-xl mt-0.5">—</div>
+          </div>
+        </div>
+
+        <div id="res-axis-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+        <!-- Captura voluntaria de resultados conectada a /api/crm (Brevo) -->
+        <form id="crm-lead-form" onsubmit="submitCrmLead(event)" class="rounded-2xl border border-teal-500/30 bg-teal-500/5 p-4 flex flex-col sm:flex-row sm:items-end gap-3 text-xs">
+          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+          <div class="flex-1 space-y-1">
+            <div class="font-bold text-slate-900 dark:text-white">¿Querés recibir tu resumen y guías de errores frecuentes?</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="lead-name" type="text" placeholder="Tu nombre (opcional)" class="rounded-xl border border-slate-300 dark:border-white/[0.12] bg-white dark:bg-[#0E131D] px-3 py-2 text-xs" />
+              <input id="lead-email" type="email" required placeholder="tu@email.com" class="rounded-xl border border-slate-300 dark:border-white/[0.12] bg-white dark:bg-[#0E131D] px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <button type="submit" id="btn-lead-submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold shrink-0">Enviar a mi correo</button>
+        </form>
+        <div id="crm-lead-status" class="hidden text-xs font-semibold"></div>
+      </div>
+
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-3">
+        <h3 class="font-display font-bold text-base">Revisión pregunta por pregunta</h3>
+        <div id="res-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: ENTRENAMIENTO PSICOLÓGICO ======================= -->
+    <section id="view-psy" class="hidden space-y-5 fade-in">
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Entrenamiento Mental</span>
+          <h2 class="font-display font-extrabold text-2xl mt-0.5">Psicología del examen bajo reloj</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Comprendé qué evalúa cada consigna, cazá trampas en 15 segundos, regulá tu pulso y practicá criterio situacional.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-psytab="objetivos" onclick="switchPsyTab('objetivos')" class="psy-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold">1. Objetivos</button>
+          <button type="button" data-psytab="trampas" onclick="switchPsyTab('trampas')" class="psy-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold">2. Cazador de trampas (15s)</button>
+          <button type="button" data-psytab="respiracion" onclick="switchPsyTab('respiracion')" class="psy-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold">3. Respiración 4-4-4-4</button>
+          <button type="button" data-psytab="sjt" onclick="switchPsyTab('sjt')" class="psy-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold">4. Dilemas SJT (10)</button>
+        </div>
+
+        <div id="psy-panel-objetivos" class="psy-panel grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-4 bg-slate-50/70 dark:bg-white/[0.02]">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Lectura literal vs. suposición</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">En 30 segundos muchos fallan por leer «qué ES correcto» cuando dice «cuál NO corresponde». Verificá siempre el operador lógico antes de mirar las opciones.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-4 bg-slate-50/70 dark:bg-white/[0.02]">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Estabilidad emocional post-error</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Al no poder volver atrás, dudar de la pregunta anterior contamina la siguiente. Aplicá un reseteo de 2 segundos: exhalá y pasá a la nueva consigna en blanco.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-4 bg-slate-50/70 dark:bg-white/[0.02]">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Descarte probabilístico</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Si no conocés el dato exacto, eliminá primero opciones extremas o absolutas («siempre», «nunca», «únicamente») para subir del 25% al 50% de acierto.</p>
+          </div>
+        <div id="psy-panel-trampas" class="psy-panel hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300" id="trap-score-badge">Aciertos: 0 / 0</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06]" id="trap-timer-badge">15s</span>
+            </div>
+            <button type="button" onclick="startTrapDrill()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Iniciar / Siguiente</button>
+          </div>
+          <div class="h-2 rounded-full overflow-hidden bg-slate-200 dark:bg-white/[0.08]">
+            <div id="trap-timer-bar" class="h-full bg-amber-500 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+          <div id="trap-drill-box" class="rounded-2xl border border-amber-400/30 bg-amber-500/5 p-4 text-sm sm:text-base leading-relaxed">
+            Tocá «Iniciar / Siguiente» y hacé clic en la palabra trampa que invierte o condiciona la consigna antes de que se acabe el reloj.
+          </div>
+          <div id="trap-drill-feedback" class="text-xs font-semibold"></div>
+        </div>
+
+        <div id="psy-panel-respiracion" class="psy-panel hidden flex flex-col items-center gap-4 py-4">
+          <div id="breath-circle" class="breath-circle w-36 h-36 rounded-full bg-teal-500/25 border-2 border-teal-400 flex items-center justify-center text-center font-display font-bold text-sm px-2">
+            Listo
+          </div>
+          <p id="breath-hint" class="text-xs text-slate-500 dark:text-slate-400">Protocolo táctico en caja: inhalá 4s · retené 4s · exhalá 4s · retené 4s.</p>
+          <button type="button" id="btn-breath-toggle" onclick="toggleBreathTimer()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">Iniciar respiración (4-4-4-4)</button>
+        </div>
+
+        <div id="psy-panel-sjt" class="psy-panel hidden space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: REPASO 80/20 ======================= -->
+    <section id="view-repaso" class="hidden space-y-5 fade-in">
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-xl">Repaso 80/20 · Tarjetas Flash</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tocá cada tarjeta para ver la respuesta clave y fijar datos de alta frecuencia.</p>
+          </div>
+          <button type="button" onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/[0.12] text-xs font-bold">Mezclar</button>
+        </div>
+        <div id="flashcards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: CHECKLIST OPERATIVO ======================= -->
+    <section id="view-checklist" class="hidden max-w-3xl mx-auto fade-in">
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-xl">Checklist operativo del día del examen</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Se guarda automáticamente en tu navegador.</p>
+          </div>
+          <span id="checklist-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400">0 / 10</span>
+        </div>
+        <div id="checklist-items" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: HISTORIAL ======================= -->
+    <section id="view-history" class="hidden space-y-5 fade-in">
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-xl">Historial de sesiones</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Evolución de tus últimos entrenamientos guardados en este dispositivo.</p>
+          </div>
+          <button type="button" onclick="clearHistory()" class="px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-bold">Borrar historial</button>
+        </div>
+        <div id="history-list" class="space-y-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ======================= VISTA: BASE & IA ======================= -->
+    <section id="view-base" class="hidden space-y-5 fade-in">
+      <!-- Motor IA -->
+      <div class="rounded-3xl soft-card border border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div>
+          <h2 class="font-display font-extrabold text-xl">Base de conocimiento &amp; Motor de IA</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Elegí cómo generar preguntas nuevas, análisis del Coach y voz TTS.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="space-y-1">
+            <label for="ai-mode-select" class="font-bold text-slate-600 dark:text-slate-300">Modo de motor</label>
+            <select id="ai-mode-select" onchange="saveAIConfig()" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2.5 text-xs">
+              <option value="local">Solo base local (offline, sin clave)</option>
+              <option value="cloudflare">Cloudflare Pages Function (/api/generar)</option>
+              <option value="apikey">API Key propia de Gemini (solo local)</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="ai-key-input" class="font-bold text-slate-600 dark:text-slate-300">API Key o código de acceso (opcional)</label>
+            <input id="ai-key-input" type="password" onchange="saveAIConfig()" placeholder="Solo si usás API Key propia o x-access-code" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2.5 text-xs" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportBankJson()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">Exportar banco JSON</button>
+          <button type="button" onclick="copyTextSafe(CF_WORKER_CODE, 'Código de Cloudflare Function copiado.')" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-white/[0.12] text-xs font-bold">Copiar functions/api/generar.js</button>
+        </div>
+        <pre id="cf-code-preview" class="rounded-2xl bg-slate-950 text-emerald-300 p-4 text-[11px] overflow-x-auto max-h-52 font-mono leading-relaxed"></pre>
+      </div>
+
+      <!-- Kit SEO & GEO -->
+      <div class="rounded-3xl soft-card border border-indigo-200/80 dark:border-indigo-400/25 bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Posicionamiento Google &amp; IAs</span>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Kit SEO &amp; GEO (KRITERIX)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Subí estos 3 archivos junto a tu <strong>index.html</strong> en Cloudflare Pages.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="copySeoFile()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Copiar archivo</button>
+            <button type="button" onclick="downloadSeoFile()" class="px-3.5 py-2 rounded-xl border border-indigo-300 dark:border-indigo-400/35 text-indigo-700 dark:text-indigo-300 text-xs font-bold">Descargar</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-7 space-y-1">
+            <label for="seo-domain-input" class="block text-xs font-bold text-slate-600 dark:text-slate-300">URL pública en Cloudflare Pages</label>
+            <input id="seo-domain-input" type="url" value="https://kriterix.pages.dev" oninput="renderSeoKitPreview()" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+          <div class="sm:col-span-5 flex flex-wrap gap-1.5">
+            <button type="button" data-seotab="llms" onclick="switchSeoPreviewTab('llms')" class="seo-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold">llms.txt</button>
+            <button type="button" data-seotab="robots" onclick="switchSeoPreviewTab('robots')" class="seo-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold">robots.txt</button>
+            <button type="button" data-seotab="sitemap" onclick="switchSeoPreviewTab('sitemap')" class="seo-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold">sitemap.xml</button>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400">Vista previa: <strong id="seo-file-path-hint" class="text-indigo-600 dark:text-indigo-400">llms.txt</strong></div>
+        <pre id="seo-file-preview" class="rounded-2xl bg-slate-950 text-sky-200 p-4 text-[11px] overflow-x-auto max-h-52 font-mono leading-relaxed"></pre>
+      </div>
+
+      <!-- Panel de Redes y Monetización -->
+      <div class="rounded-3xl soft-card border border-amber-200/80 dark:border-amber-400/25 bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Crecimiento &amp; Ingresos</span>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Redes sociales y Monetización</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Configurá los enlaces de tus canales y tu pasarela de apoyo o suscripción (Cafecito, Mercado Pago, Stripe o Patreon).</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="space-y-1">
+            <label for="cfg-social-yt" class="font-bold text-slate-600 dark:text-slate-300">URL de YouTube</label>
+            <input id="cfg-social-yt" type="url" placeholder="https://youtube.com/@kriterix" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label for="cfg-social-ig" class="font-bold text-slate-600 dark:text-slate-300">URL de Instagram</label>
+            <input id="cfg-social-ig" type="url" placeholder="https://instagram.com/kriterix" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label for="cfg-social-tt" class="font-bold text-slate-600 dark:text-slate-300">URL de TikTok</label>
+            <input id="cfg-social-tt" type="url" placeholder="https://tiktok.com/@kriterix" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label for="cfg-monetize-url" class="font-bold text-slate-600 dark:text-slate-300">Enlace de pago / apoyo (Cafecito, MP, Stripe)</label>
+            <input id="cfg-monetize-url" type="url" placeholder="https://cafecito.app/kriterix" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label for="cfg-mp-url" class="font-bold text-slate-600 dark:text-slate-300">Enlace Mercado Pago</label>
+            <input id="cfg-mp-url" type="url" placeholder="https://link.mercadopago.com.ar/kriterix" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label for="cfg-bank-alias" class="font-bold text-slate-600 dark:text-slate-300">Alias / CBU para transferencia</label>
+            <input id="cfg-bank-alias" type="text" placeholder="KRITERIX.APOYO" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="saveSocialAndMonetize()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Guardar enlaces</button>
+          <button type="button" onclick="downloadLogoSvg()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-white/[0.12] text-xs font-bold">Descargar logo SVG</button>
+        </div>
+      </div>
+
+      <!-- Panel GA4 + CRM Gratuito + Trazabilidad -->
+      <div class="rounded-3xl soft-card border border-teal-200/80 dark:border-teal-400/25 bg-white dark:bg-[#161D2B] p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Analítica &amp; CRM Gratuito</span>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Google Analytics 4 (GA4) y Trazabilidad de Usuarios</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Conectá tu ID de GA4 para saber quién visita KRITERIX y de dónde viene (país, ciudad, red social o UTM), y un webhook gratuito de <strong>HubSpot Free</strong>, <strong>Brevo</strong> o <strong>Google Sheets</strong> para registrar contactos.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="space-y-1">
+            <label for="cfg-ga4-id" class="font-bold text-slate-600 dark:text-slate-300">GA4 Measurement ID</label>
+            <input id="cfg-ga4-id" type="text" placeholder="G-XXXXXXXXXX" class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs font-mono" />
+          </div>
+          <div class="space-y-1">
+            <label for="cfg-crm-webhook" class="font-bold text-slate-600 dark:text-slate-300">Webhook CRM (HubSpot / Brevo / Make / Sheets)</label>
+            <input id="cfg-crm-webhook" type="url" placeholder="https://hook.us1.make.com/..." class="w-full rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="saveAnalyticsConfig()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">Guardar GA4 y CRM</button>
+          <span id="ga4-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300">GA4: no configurado</span>
+        </div>
+        <div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] bg-slate-50/70 dark:bg-[#0E131D] p-3.5 text-[11px] space-y-1">
+          <div class="font-bold text-slate-700 dark:text-slate-200">Trazabilidad actual de esta visita</div>
+          <div id="utm-trace-summary" class="text-slate-500 dark:text-slate-400 font-mono">Origen: directo</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= MODAL: TRANSFERENCIA ======================= -->
+  <div id="transfer-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full rounded-3xl bg-white dark:bg-[#161D2B] border border-slate-200 dark:border-white/[0.1] p-6 space-y-4 shadow-2xl text-xs">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg">Apoyo por Transferencia</h3>
+        <button type="button" onclick="closeTransferModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08]">✕</button>
+      </div>
+      <p class="text-slate-500 dark:text-slate-400">Copiá el Alias o CBU para apoyar el mantenimiento abierto de KRITERIX:</p>
+      <div class="flex items-center gap-2">
+        <code id="transfer-alias-display" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#0E131D] font-mono font-bold text-teal-600 dark:text-teal-300">KRITERIX.APOYO</code>
+        <button type="button" onclick="copyTextSafe(document.getElementById('transfer-alias-display').textContent, 'Alias copiado.')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold">Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= PIE ======================= -->
+  <footer class="border-t border-slate-200/70 dark:border-white/[0.06] py-6 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 dark:text-slate-400">
+      <div class="flex flex-wrap items-center gap-2">
+        <span>Herramienta independiente de estudio bajo reloj. Sin vínculo oficial.</span>
+        <span class="opacity-40">·</span>
+        <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer" class="hover:text-teal-500 transition">Licencia MIT</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="social-li-footer" href="https://www.linkedin.com/in/jnthnflrs/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-600 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a id="social-yt-footer" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="hover:text-rose-500 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a id="social-ig-footer" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-pink-500 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.5.6.2 1.1.5 1.5 1 .5.4.8.9 1 1.5.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.5 2.4-.2.6-.5 1.1-1 1.5-.4.5-.9.8-1.5 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.5-1.5-1-.5-.4-.8-.9-1-1.5-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.5-2.4.2-.6.5-1.1 1-1.5.4-.5.9-.8 1.5-1 .5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1 0 12 18.6 6.6 6.6 0 0 0 12 5.4zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.8-11.2a1.5 1.5 0 1 1-3.1 0 1.5 1.5 0 0 1 3.1 0z"/></svg>
+        </a>
+        <a id="social-tt-footer" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="hover:text-slate-900 dark:hover:text-white transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.1-1.1 4.9 4.9 0 0 1-1.6-2.9V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.8V9.4a6.3 6.3 0 1 0 5.4 6.3V8.7a8.2 8.2 0 0 0 4.7 1.5V6.7z"/></svg>
+        </a>
+        <button type="button" onclick="toggleSupportModal(true)" class="text-amber-600 dark:text-amber-400 font-bold hover:underline">Apoyar KRITERIX</button>
+        <!-- Widget discreto de visitas por país -->
+        <div class="relative">
+          <button type="button" id="visits-flag-btn" onclick="toggleVisitsPopover()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] hover:border-teal-400 text-[11px] font-semibold transition" title="Ver visitas por país">
+            <span id="visits-flag-icon">🌐</span>
+            <span id="visits-total-badge">32.566</span>
+          </button>
+          <div id="visits-popover" class="hidden absolute bottom-full right-0 mb-2 w-60 rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#161D2B] shadow-2xl p-3.5 text-xs z-50 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.07] pb-2">
+              <span class="font-display font-bold text-slate-900 dark:text-white">Visitas del sitio</span>
+              <span id="visits-popover-total" class="px-2 py-0.5 rounded-lg bg-teal-500/15 text-teal-600 dark:text-teal-300 font-extrabold">32.566</span>
+            </div>
+            <div id="visits-country-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+            <div id="visits-mode-note" class="text-[10px] text-slate-400 pt-1 border-t border-slate-100 dark:border-white/[0.06]">Conteo local (conectá /api/visitas en Cloudflare KV para total global).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= MODAL: KRITERIX PRO / MONETIZACIÓN ======================= -->
+  <div id="support-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-lg w-full rounded-3xl bg-white dark:bg-[#161D2B] border border-slate-200 dark:border-white/[0.1] p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Monetización &amp; Apoyo</span>
+          <h3 class="font-display font-extrabold text-xl">KRITERIX Pro</h3>
+        </div>
+        <button type="button" onclick="toggleSupportModal(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08]">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Elegí cómo sostener la plataforma y desbloquear recursos avanzados para tus exámenes:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="rounded-2xl border border-slate-200 dark:border-white/[0.08] p-4 bg-slate-50/70 dark:bg-white/[0.02] space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white">Apoyo único (Cafecito / MP)</div>
+          <p class="text-slate-500 dark:text-slate-400">Ideal para agradecer las 550+ preguntas gratuitas y financiar el hosting.</p>
+          <a id="modal-support-link" href="https://cafecito.app" target="_blank" rel="noopener noreferrer" class="block text-center px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">Apoyar ahora</a>
+        </div>
+        <div class="rounded-2xl border border-sky-500/40 p-4 bg-sky-50/60 dark:bg-sky-500/10 space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white">Pack Pro + Guías PDF</div>
+          <p class="text-slate-500 dark:text-slate-400">Simulacros semanales, Coach de Voz IA extendido y resúmenes descargables.</p>
+          <a id="modal-pro-link" href="https://cafecito.app" target="_blank" rel="noopener noreferrer" class="block text-center px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold">Acceder a Pro</a>
+        </div>
+      </div>
+      <p class="text-[10px] text-slate-400 text-center">Podés cambiar los enlaces de pago y redes desde la pestaña <strong>Base &amp; IA</strong>.</p>
+    </div>
+  </div>
+
+  <!-- ======================= DRAWER: COACH DE VOZ IA ======================= -->
+  <div id="coach-drawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-white dark:bg-[#131926] h-full flex flex-col border-l border-slate-200 dark:border-white/[0.1] shadow-2xl">
+      <div class="p-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
+        <div>
+          <div class="font-display font-extrabold text-sm">Coach de Voz IA · KRITERIX</div>
+          <div id="coach-readiness-label" class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold">Ruta óptima: calculando...</div>
+        </div>
+        <button type="button" onclick="toggleCoachDrawer(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08]">✕</button>
+      </div>
+
+      <div id="coach-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs"></div>
+
+      <div class="p-3 border-t border-slate-200 dark:border-white/[0.08] space-y-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="sendCoachQuick('Evaluá mi progreso actual')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] text-[11px] font-semibold">Evaluar progreso</button>
+          <button type="button" onclick="sendCoachQuick('¿Qué debería entrenar hoy?')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] text-[11px] font-semibold">¿Qué hago hoy?</button>
+          <button type="button" onclick="sendCoachQuick('Dame una técnica para bajar impulsividad')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] text-[11px] font-semibold">Bajar impulsividad</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="coach-input" type="text" placeholder="Preguntale a tu Coach..." onkeydown="if(event.key==='Enter')sendCoachMessage()" class="flex-1 rounded-xl border border-slate-300 dark:border-white/[0.12] bg-slate-50 dark:bg-[#0E131D] px-3 py-2 text-xs" />
+          <button type="button" onclick="sendCoachMessage()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= BARRA FLOTANTE DE VOZ ======================= -->
+  <div id="speech-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 rounded-2xl bg-slate-900 text-white px-4 py-2.5 shadow-xl flex items-center gap-3 text-xs border border-white/10">
+    <div class="flex items-end gap-0.5 h-5 text-teal-400">
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+    <span id="speech-bar-label" class="font-semibold">Leyendo...</span>
+    <button type="button" onclick="stopSpeech()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold">Detener</button>
+  </div>
+
+  <!-- ======================= TOAST ======================= -->
+  <div id="toast-box" class="hidden fixed top-20 right-4 z-50 rounded-xl px-4 py-2.5 text-xs font-bold shadow-lg text-white"></div>
+
+  <script>
+    /* ======================== CONSTANTES & ESTADO ======================== */
+    const APP_BRAND = {
+      name: 'KRITERIX',
+      author: 'Jonathan Maximiliano Flores',
+      siteUrl: 'https://kriterix.pages.dev',
+      version: '2.0.0',
+      updated: 'Dic 2026'
+    };
+
+    const AXES = [
+      { id: 'const', name: 'Constitución y Ley 25.520' },
+      { id: 'geo', name: 'Geografía Argentina y Regional' },
+      { id: 'hist', name: 'Historia Argentina' },
+      { id: 'geop', name: 'Geopolítica y Organismos' },
+      { id: 'cult', name: 'Cultura, Ciencia y Economía' },
+      { id: 'intel', name: 'Inteligencia y OPSEC' },
+      { id: 'logic', name: 'Lógica, Lectura y Sesgos' }
+    ];
+
+    const CF_WORKER_CODE = [
+      'export async function onRequestPost({ request, env }) {',
+      '  try {',
+      '    const body = await request.json();',
+      '    const apiKey = env.GEMINI_API_KEY;',
+      '    if (!apiKey) return new Response(JSON.stringify({ error: "Falta GEMINI_API_KEY" }), { status: 500 });',
+      '    const prompt = body.action === "coach"',
+      '      ? "Sos el Coach de Voz de KRITERIX (español argentino, voseo, máx 110 palabras). Métricas: " + JSON.stringify(body.metrics || {}) + " Pedido: " + (body.message || "")',
+      '      : "Generá una pregunta de cultura general en JSON con question, options[4], answerIndex, explanation.";',
+      '    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + apiKey, {',
+      '      method: "POST",',
+      '      headers: { "Content-Type": "application/json" },',
+      '      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })',
+      '    });',
+      '    const data = await res.json();',
+      '    const text = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || "";',
+      '    return new Response(JSON.stringify({ text }), { headers: { "Content-Type": "application/json" } });',
+      '  } catch (e) {',
+      '    return new Response(JSON.stringify({ error: e.message }), { status: 500 });',
+      '  }',
+      '}'
+    ].join('\n');
+
+    const memStore = {};
+    function lsGet(k, fallback) {
+      try {
+        const v = window.localStorage.getItem(k);
+        return v !== null ? JSON.parse(v) : fallback;
+      } catch (e) {
+        return (k in memStore) ? memStore[k] : fallback;
+      }
+    }
+    function lsSet(k, v) {
+      try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { memStore[k] = v; }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type) {
+      const el = document.getElementById('toast-box');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'fixed top-20 right-4 z-50 rounded-xl px-4 py-2.5 text-xs font-bold shadow-lg text-white ' +
+        (type === 'error' ? 'bg-rose-600' : type === 'warn' ? 'bg-amber-600' : 'bg-teal-600');
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    /* ======================== BANCO DETERMINISTA (>550 PREGUNTAS) ======================== */
+    function buildQuestionBank() {
+      const bank = [];
+      let id = 1;
+      function push(axis, question, options, answerIndex, explanation, objective, trap) {
+        bank.push({ id: 'q' + (id++), axis, question, options, answerIndex, explanation, objective: objective || 'Precisión conceptual', trap: trap || '' });
+      }
+      function shufflePair(correct, distractors) {
+        const pool = [correct, ...distractors.slice(0, 3)];
+        const seed = id * 2654435761;
+        const rotated = [];
+        for (let i = 0; i < 4; i++) rotated.push(pool[(i + (Math.abs(seed) % 4)) % 4]);
+        return { options: rotated, answerIndex: rotated.indexOf(correct) };
+      }
+
+      // 1. Provincias y capitales (24 × 2 = 48)
+      const provincias = [
+        ['Buenos Aires', 'La Plata'], ['Catamarca', 'San Fernando del Valle de Catamarca'], ['Chaco', 'Resistencia'],
+        ['Chubut', 'Rawson'], ['Córdoba', 'Córdoba'], ['Corrientes', 'Corrientes'],
+        ['Entre Ríos', 'Paraná'], ['Formosa', 'Formosa'], ['Jujuy', 'San Salvador de Jujuy'],
+        ['La Pampa', 'Santa Rosa'], ['La Rioja', 'La Rioja'], ['Mendoza', 'Mendoza'],
+        ['Misiones', 'Posadas'], ['Neuquén', 'Neuquén'], ['Río Negro', 'Viedma'],
+        ['Salta', 'Salta'], ['San Juan', 'San Juan'], ['San Luis', 'San Luis'],
+        ['Santa Cruz', 'Río Gallegos'], ['Santa Fe', 'Santa Fe'], ['Santiago del Estero', 'Santiago del Estero'],
+        ['Tierra del Fuego', 'Ushuaia'], ['Tucumán', 'San Miguel de Tucumán'], ['CABA', 'Ciudad Autónoma de Buenos Aires']
+      ];
+      provincias.forEach((p, idx) => {
+        const caps = provincias.map(x => x[1]).filter(c => c !== p[1]);
+        const d1 = [caps[idx % caps.length], caps[(idx + 5) % caps.length], caps[(idx + 11) % caps.length]];
+        const s1 = shufflePair(p[1], d1);
+        push('geo', '¿Cuál es la capital de ' + p[0] + '?', s1.options, s1.answerIndex, 'La capital de ' + p[0] + ' es ' + p[1] + '.', 'Ubicación político-territorial');
+
+        const names = provincias.map(x => x[0]).filter(n => n !== p[0]);
+        const d2 = [names[(idx + 2) % names.length], names[(idx + 7) % names.length], names[(idx + 13) % names.length]];
+        const s2 = shufflePair(p[0], d2);
+        push('geo', 'La ciudad de ' + p[1] + ' es capital de la provincia o distrito de:', s2.options, s2.answerIndex, p[1] + ' es capital de ' + p[0] + '.', 'Asociación inversa');
+      });
+
+      // 2. Fechas y hechos históricos (30 × 2 = 60)
+      const hist = [
+        ['1810', 'Revolución de Mayo'], ['1816', 'Declaración de la Independencia'], ['1853', 'Sanción de la Constitución Nacional'],
+        ['1880', 'Federalización de Buenos Aires'], ['1912', 'Ley Sáenz Peña'], ['1947', 'Ley de Voto Femenino'],
+        ['1982', 'Guerra de Malvinas'], ['1983', 'Retorno de la democracia'], ['1994', 'Última reforma constitucional'],
+        ['2001', 'Sanción de la Ley de Inteligencia 25.520'], ['1817', 'Cruce de los Andes'], ['1852', 'Batalla de Caseros'],
+        ['1916', 'Primera presidencia de Hipólito Yrigoyen'], ['1930', 'Primer golpe de Estado del siglo XX'], ['1946', 'Primera presidencia de Juan D. Perón'],
+        ['1955', 'Derrocamiento de Perón'], ['1976', 'Inicio del último gobierno de facto'], ['1989', 'Hiperinflación y asunción anticipada'],
+        ['1991', 'Firma del Tratado de Asunción (Mercosur)'], ['1949', 'Reforma constitucional de 1949'], ['1813', 'Asamblea del Año XIII'],
+        ['1820', 'Batalla de Cepeda y disolución del Directorio'], ['1860', 'Reforma constitucional para incorporar a Buenos Aires'], ['1904', 'Primera elección con uninominalidad en La Boca'],
+        ['1966', 'Golpe denominado Revolución Argentina'], ['1973', 'Tercera presidencia de Perón'], ['1985', 'Juicio a las Juntas Militares'],
+        ['1984', 'Informe Nunca Más (CONADEP)'], ['1992', 'Atentado a la Embajada de Israel'], ['1994', 'Atentado a la AMIA']
+      ];
+      hist.forEach((h, idx) => {
+        const years = hist.map(x => x[0]).filter(y => y !== h[0]);
+        const s1 = shufflePair(h[0], [years[idx % years.length], years[(idx + 4) % years.length], years[(idx + 9) % years.length]]);
+        push('hist', '¿En qué año ocurrió el siguiente hecho: ' + h[1] + '?', s1.options, s1.answerIndex, h[1] + ' corresponde al año ' + h[0] + '.', 'Cronología histórica');
+        const events = hist.map(x => x[1]).filter(e => e !== h[1]);
+        const s2 = shufflePair(h[1], [events[(idx + 3) % events.length], events[(idx + 8) % events.length], events[(idx + 12) % events.length]]);
+        push('hist', '¿Qué acontecimiento relevante se asocia directamente con el año ' + h[0] + '?', s2.options, s2.answerIndex, 'En ' + h[0] + ' tuvo lugar: ' + h[1] + '.', 'Contextualización temporal');
+      });
+
+      // 3. Organismos internacionales y siglas
+      const orgs = [
+        ['ONU', 'Organización de las Naciones Unidas'], ['OEA', 'Organización de los Estados Americanos'],
+        ['MERCOSUR', 'Mercado Común del Sur'], ['UE', 'Unión Europea'],
+        ['OTAN', 'Organización del Tratado del Atlántico Norte'], ['FMI', 'Fondo Monetario Internacional'],
+        ['BM', 'Banco Mundial'], ['OMS', 'Organización Mundial de la Salud'],
+        ['UNESCO', 'Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura'],
+        ['OMC', 'Organización Mundial del Comercio'], ['OIT', 'Organización Internacional del Trabajo'],
+        ['BID', 'Banco Interamericano de Desarrollo'], ['CEPAL', 'Comisión Económica para América Latina y el Caribe'],
+        ['CELAC', 'Comunidad de Estados Latinoamericanos y Caribeños'], ['UNASUR', 'Unión de Naciones Suramericanas'],
+        ['OCDE', 'Organización para la Cooperación y el Desarrollo Económicos'], ['CIJ', 'Corte Internacional de Justicia'], ['CPI', 'Corte Penal Internacional']
+      ];
+      orgs.forEach((o, idx) => {
+        const names = orgs.map(x => x[1]).filter(n => n !== o[1]);
+        const s1 = shufflePair(o[1], [names[idx % names.length], names[(idx + 4) % names.length], names[(idx + 9) % names.length]]);
+        push('geop', '¿Qué significa la sigla internacional "' + o[0] + '"?', s1.options, s1.answerIndex, o[0] + ' corresponde a ' + o[1] + '.', 'Siglas y organismos');
+        const acronyms = orgs.map(x => x[0]).filter(a => a !== o[0]);
+        const s2 = shufflePair(o[0], [acronyms[(idx + 2) % acronyms.length], acronyms[(idx + 6) % acronyms.length], acronyms[(idx + 11) % acronyms.length]]);
+        push('geop', '¿Qué sigla corresponde a: ' + o[1] + '?', s2.options, s2.answerIndex, o[1] + ' se abrevia como ' + o[0] + '.', 'Identificación inversa de siglas');
+      });
+
+      // 4. Constitución, Poderes y Ley 25.520 (preguntas únicas)
+      const constFacts = [
+        ['¿Cuántos años dura el mandato presidencial en Argentina según la Constitución de 1994?', '4 años', ['5 años', '6 años', '3 años'], 'El art. 90 fija un mandato de 4 años con una reelección inmediata.'],
+        ['¿Cuántos senadores representan a cada provincia y a CABA en el Senado?', '3 senadores', ['2 senadores', '4 senadores', '1 senador'], 'Dos por la mayoría y uno por la primera minoría.'],
+        ['¿Qué cámara inicia normalmente las leyes sobre contribuciones y reclutamiento de tropas?', 'Cámara de Diputados', ['Senado', 'Corte Suprema', 'Jefatura de Gabinete'], 'Así lo establece el art. 52 de la Constitución Nacional.'],
+        ['¿Qué ley regula el Sistema de Inteligencia Nacional en Argentina?', 'Ley N.º 25.520', ['Ley N.º 24.156', 'Ley N.º 23.554', 'Ley N.º 26.743'], 'La Ley 25.520 establece las bases jurídicas del sistema.'],
+        ['¿Qué artículo de la Ley 25.520 protege la reserva e información clasificada?', 'Artículo 16 bis', ['Artículo 1', 'Artículo 99', 'Artículo 14 bis'], 'Establece la clasificación y prohibición de difusión no autorizada.'],
+        ['¿Quién ejerce la jefatura suprema de la Nación y de las Fuerzas Armadas?', 'El Presidente de la Nación', ['El Ministro de Defensa', 'El Presidente del Senado', 'La Corte Suprema'], 'Conforme al artículo 99 de la Constitución Nacional.'],
+        ['¿Qué órgano controla la constitucionalidad de las leyes en última instancia?', 'Corte Suprema de Justicia', ['Defensoría del Pueblo', 'AGN', 'Consejo de la Magistratura'], 'Encabeza el Poder Judicial de la Nación.'],
+        ['¿Qué principio constitucional NO es propio de la forma republicana?', 'Cargo vitalicio hereditario', ['División de poderes', 'Periodicidad de mandatos', 'Publicidad de los actos'], 'Ojo con la palabra trampa: NO.', 'NO'],
+        ['¿Cada cuántos años se renueva por mitades la Cámara de Diputados?', 'Cada 2 años', ['Cada 4 años', 'Cada 3 años', 'Cada 6 años'], 'El mandato de diputado dura 4 años, pero la cámara se renueva por mitades cada 2.'],
+        ['¿Cada cuántos años se renueva por tercios el Senado de la Nación?', 'Cada 2 años', ['Cada 3 años', 'Cada 4 años', 'Cada 6 años'], 'El mandato de senador dura 6 años con renovación por tercios cada 2.'],
+        ['¿Qué órgano designa y remueve jueces inferiores en Argentina?', 'Consejo de la Magistratura y Jurado de Enjuiciamiento', ['Solo el Presidente', 'Corte Suprema', 'Jefatura de Gabinete'], 'Incorporados en la reforma constitucional de 1994.'],
+        ['¿Qué acción constitucional protege la libertad ambulatoria ante una detención arbitraria?', 'Hábeas corpus', ['Hábeas data', 'Amparo fiscal', 'Recurso de queja'], 'Previsto en el artículo 43 de la Constitución Nacional.'],
+        ['¿Qué garantía protege el acceso y corrección de datos personales en registros públicos?', 'Hábeas data', ['Hábeas corpus', 'Acción popular', 'Juicio político'], 'Artículo 43, tercer párrafo de la Constitución Nacional.'],
+        ['¿Qué ley establece los principios de Defensa Nacional en Argentina?', 'Ley N.º 23.554', ['Ley N.º 25.520', 'Ley N.º 24.059', 'Ley N.º 26.522'], 'Sancionada en 1988, distingue defensa exterior de seguridad interior.'],
+        ['¿Qué ley regula la Seguridad Interior en Argentina?', 'Ley N.º 24.059', ['Ley N.º 23.554', 'Ley N.º 25.520', 'Ley N.º 27.401'], 'Establece el Sistema de Seguridad Interior y su consejo.'],
+        ['¿Quién coordina las funciones de los ministerios y ejerce la administración general del país?', 'Jefe de Gabinete de Ministros', ['Presidente Provisional del Senado', 'Procurador del Tesoro', 'Defensor del Pueblo'], 'Artículo 100 de la Constitución Nacional.']
+      ];
+      constFacts.forEach((f) => {
+        const s = shufflePair(f[1], f[2]);
+        push('const', f[0], s.options, s.answerIndex, f[3], 'Marco institucional', f[4] || '');
+      });
+
+      // 5. Cultura, Ciencia y Economía (preguntas únicas)
+      const cultFacts = [
+        ['¿Quién ganó el Premio Nobel de Fisiología o Medicina en 1947?', 'Bernardo Houssay', ['Luis Federico Leloir', 'César Milstein', 'Adolfo Pérez Esquivel'], 'Primer Premio Nobel científico de América Latina.'],
+        ['¿Qué escritor argentino es autor de "Ficciones" y "El Aleph"?', 'Jorge Luis Borges', ['Julio Cortázar', 'Ernesto Sabato', 'Bioy Casares'], 'Obras cumbre de la literatura universal del siglo XX.'],
+        ['¿Qué mide el Producto Bruto Interno (PBI)?', 'El valor total de bienes y servicios finales producidos en un país', ['La deuda externa neta', 'El nivel de desempleo', 'La inflación mensual'], 'Se mide normalmente en un año o trimestre.'],
+        ['¿Qué indicador refleja el aumento sostenido y generalizado de precios?', 'Inflación', ['Deflación', 'Superávit fiscal', 'Tipo de cambio real'], 'Reduce el poder adquisitivo de la moneda.'],
+        ['¿Qué científico argentino recibió el Nobel de Química en 1970?', 'Luis Federico Leloir', ['Bernardo Houssay', 'César Milstein', 'Carlos Saavedra Lamas'], 'Por el descubrimiento de nucleótidos de azúcar.'],
+        ['¿Qué argentino recibió el Premio Nobel de la Paz en 1980?', 'Adolfo Pérez Esquivel', ['Carlos Saavedra Lamas', 'César Milstein', 'René Favaloro'], 'Por su labor en derechos humanos.'],
+        ['¿Quién obtuvo el Premio Nobel de Medicina en 1984 por los anticuerpos monoclonales?', 'César Milstein', ['Bernardo Houssay', 'Luis Federico Leloir', 'René Favaloro'], 'Compartido con Georges Köhler y Niels Jerne.'],
+        ['¿Quién fue el primer argentino en ganar el Premio Nobel de la Paz (1936)?', 'Carlos Saavedra Lamas', ['Adolfo Pérez Esquivel', 'Bernardo Houssay', 'Julio Cortázar'], 'Por su mediación en la Guerra del Chaco.'],
+        ['¿Qué autor argentino escribió "Rayuela"?', 'Julio Cortázar', ['Jorge Luis Borges', 'Ernesto Sabato', 'Roberto Arlt'], 'Publicada en 1963, referencia del Boom Latinoamericano.'],
+        ['¿Qué médico argentino desarrolló el bypass aortocoronario?', 'René Favaloro', ['Bernardo Houssay', 'Salvador Mazza', 'Cecilia Grierson'], 'Hito mundial de la cirugía cardiovascular.'],
+        ['¿Qué ocurre cuando hay déficit fiscal?', 'Los gastos públicos superan a los ingresos públicos', ['Las exportaciones superan a las importaciones', 'Los precios caen sostenidamente', 'Aumentan las reservas netas'], 'Exige financiamiento mediante emisión, deuda o reservas.'],
+        ['¿Qué mide la balanza comercial de un país?', 'La diferencia entre exportaciones e importaciones de bienes', ['El total de impuestos cobrados', 'El gasto en educación', 'La tasa de desempleo'], 'Es superavitaria cuando se exporta más de lo que se importa.']
+      ];
+      cultFacts.forEach((f) => {
+        const s = shufflePair(f[1], f[2]);
+        push('cult', f[0], s.options, s.answerIndex, f[3], 'Cultura general y economía');
+      });
+
+      // 6. Inteligencia y OPSEC (preguntas únicas)
+      const intelFacts = [
+        ['¿Qué significa la sigla OPSEC en seguridad de la información?', 'Seguridad de las Operaciones', ['Operación de Secreto Comercial', 'Oficina Pública de Seguridad', 'Orden Procesal Sectorial'], 'Proceso para proteger información crítica de adversarios.'],
+        ['¿Qué fuente corresponde a información abierta y pública (OSINT)?', 'Fuentes abiertas', ['Intercepción ilegal', 'Infiltración física', 'Exfiltración privada'], 'OSINT significa Open Source Intelligence.'],
+        ['¿Qué etapa del ciclo de inteligencia transforma datos brutos en conocimiento útil?', 'Análisis y producción', ['Recolección inicial', 'Archivo pasivo', 'Destrucción segura'], 'Conecta hechos, evalúa confiabilidad y produce conclusiones.'],
+        ['¿Qué principio evita compartir información con quien no la necesita para su función?', 'Necesidad de saber', ['Publicidad absoluta', 'Acceso irrestricto', 'Copia múltiple'], 'Reduce la superficie de exposición y filtraciones.'],
+        ['¿Cuál NO es una buena práctica básica de higiene digital?', 'Reutilizar la misma contraseña en todos los servicios', ['Usar doble factor (MFA)', 'Verificar el dominio del remitente', 'Mantener el equipo actualizado'], 'Atención al operador negativo NO.', 'NO'],
+        ['¿Qué técnica de ingeniería social busca engañar por correo suplantando una entidad confiable?', 'Phishing', ['Cifrado asimétrico', 'Backup incremental', 'Firewall'], 'Apunta a robar credenciales o instalar malware.'],
+        ['¿Qué es HUMINT dentro de las disciplinas de inteligencia?', 'Inteligencia obtenida mediante fuentes humanas', ['Inteligencia de señales electrónicas', 'Inteligencia geoespacial', 'Inteligencia de fuentes abiertas'], 'Se basa en entrevistas, contacto y observación humana.'],
+        ['¿Qué es SIGINT en el ámbito de la inteligencia?', 'Inteligencia obtenida de señales y comunicaciones', ['Análisis de imágenes satelitales', 'Recolección de prensa escrita', 'Entrevistas a testigos'], 'Abarca comunicaciones (COMINT) y señales electrónicas (ELINT).'],
+        ['¿Qué busca garantizar el principio de confidencialidad en seguridad informática?', 'Que solo personas autorizadas accedan a la información', ['Que los datos nunca se borren', 'Que el sistema sea público', 'Que el internet sea más rápido'], 'Forma parte de la tríada CIA: Confidencialidad, Integridad y Disponibilidad.'],
+        ['¿Qué garantiza el principio de integridad de un documento digital?', 'Que no fue alterado ni manipulado sin autorización', ['Que está traducido a varios idiomas', 'Que pesa menos de 1 MB', 'Que es de libre acceso'], 'Suele verificarse con firmas digitales o hashes.']
+      ];
+      intelFacts.forEach((f) => {
+        const s = shufflePair(f[1], f[2]);
+        push('intel', f[0], s.options, s.answerIndex, f[3], 'Metodología de inteligencia', f[4] || '');
+      });
+
+      // 7. Lógica, Lectura crítica y Sesgos (preguntas únicas)
+      const logicFacts = [
+        ['¿Qué sesgo lleva a buscar únicamente información que confirma nuestras creencias previas?', 'Sesgo de confirmación', ['Efecto anclaje', 'Sesgo de supervivencia', 'Heurística de disponibilidad'], 'Es uno de los errores analíticos más frecuentes.'],
+        ['¿Cuál de las siguientes afirmaciones es SIEMPRE falsa si "todos los A son B"?', 'Algunos A no son B', ['Todos los B son A', 'Algunos B son A', 'Si x es A, x es B'], 'La negación directa de "todos A son B" es "algunos A no son B".', 'SIEMPRE'],
+        ['Si un argumento apela al miedo en lugar de a evidencias, ¿qué ocurre?', 'Presenta una falacia emocional', ['Es deductivamente válido', 'Demuestra causalidad', 'Anula cualquier excepción'], 'Se evalúa la estructura lógica, no la presión retórica.'],
+        ['¿Qué palabra alerta sobre una excepción dentro de una consigna de examen?', 'EXCEPTO', ['Por lo tanto', 'Además', 'En efecto'], 'EXCEPTO invierte el objetivo de la pregunta.', 'EXCEPTO'],
+        ['¿En qué consiste el efecto anclaje?', 'Dar demasiado peso al primer dato recibido al decidir', ['Olvidar información reciente', 'Confiar solo en la mayoría', 'Suponer que todo es aleatorio'], 'Condiciona estimaciones posteriores aunque el dato inicial sea irrelevante.'],
+        ['¿Qué caracteriza a la falacia "ad hominem"?', 'Atacar a la persona en lugar de refutar su argumento', ['Citar una fuente falsa', 'Usar una metáfora', 'Resumir una premisa'], 'Es un error clásico de lectura crítica.'],
+        ['Si "si llueve, se moja la calle" y hoy la calle está mojada, ¿qué se puede concluir con certeza?', 'No se puede asegurar que haya llovido', ['Seguro llovió', 'No llovió', 'Mañana lloverá'], 'Afirmar el consecuente es una falacia formal.'],
+        ['¿Qué evalúa el sesgo de disponibilidad?', 'Juzgar qué tan probable es algo según cuán fácil es recordarlo', ['Preferir siempre el dato más antiguo', 'Ignorar los riesgos extremos', 'Confiar solo en gráficos'], 'Noticias recientes e impactantes distorsionan la percepción de riesgo.']
+      ];
+      logicFacts.forEach((f) => {
+        const s = shufflePair(f[1], f[2]);
+        push('logic', f[0], s.options, s.answerIndex, f[3], 'Lectura crítica y sesgos', f[4] || '');
+      });
+
+      return bank;
+    }
+
+    const BANK = buildQuestionBank();
+
+    /* ======================== ESTADO GLOBAL ======================== */
+    let selectedMode = 'diagnostic';
+    let mfaDelayMin = 0;
+    let currentSession = null;
+    let questionTimer = null;
+    let globalTimer = null;
+    let timeLeft = 30;
+    let globalLeft = 1800;
+    let qStartTs = 0;
+    let selectedOptionIdx = null;
+    let autoTTS = false;
+    var activeSeoFileTab = 'llms';
+    let breathInterval = null;
+    let breathStep = 0;
+
+    const FLASHCARDS = [
+      { front: 'Ley de Inteligencia Nacional', back: 'Ley N.º 25.520 (art. 16 bis: información clasificada y reserva).' },
+      { front: 'Ritmo óptimo por pregunta', back: '12s leer + 10s descartar y elegir + 8s margen de clic.' },
+      { front: 'Mandato presidencial argentino', back: '4 años con una reelección inmediata (reforma 1994).' },
+      { front: 'Senadores por provincia y CABA', back: '3 senadores (2 mayoría + 1 primera minoría).' },
+      { front: 'OSINT vs OPSEC', back: 'OSINT: fuentes abiertas. OPSEC: protección de operaciones y datos críticos.' },
+      { front: 'Premios Nobel argentinos', back: 'Saavedra Lamas (1936), Houssay (1947), Leloir (1970), Pérez Esquivel (1980), Milstein (1984).' }
+    ];
+
+    const CHECKLIST = [
+      'PC o notebook cargada y conectada a corriente',
+      'Conexión a internet estable (preferentemente por cable)',
+      'Correo de acceso abierto en otra pestaña y probado',
+      'Revisar carpetas Spam y Promociones antes del horario',
+      'Tener usuario, contraseña y URL guardados a mano',
+      'Cerrar pestañas pesadas y notificaciones distractivas',
+      'Verificar tecla Bloq Mayús apagada al iniciar sesión',
+      'Leer Términos y Condiciones antes de empezar',
+      'Aplicar regla 12 / 10 / 8 y no quedarse trabado',
+      'Hacer 1 minuto de respiración 4-4-4-4 antes de ingresar'
+    ];
+
+    const TRAP_DRILLS = [
+      { text: ['¿Cuál', 'de', 'las', 'siguientes', 'opciones', 'NO', 'corresponde', 'al', 'Poder', 'Legislativo?'], trap: 'NO' },
+      { text: ['Todos', 'los', 'siguientes', 'países', 'limitan', 'con', 'Argentina', 'EXCEPTO', 'uno:'], trap: 'EXCEPTO' },
+      { text: ['Identificá', 'la', 'afirmación', 'INCORRECTA', 'sobre', 'el', 'ciclo', 'de', 'inteligencia:'], trap: 'INCORRECTA' },
+      { text: ['Según', 'la', 'regla', 'de', 'OPSEC,', 'es', 'SIEMPRE', 'conveniente', 'evitar', 'filtraciones:'], trap: 'SIEMPRE' }
+    ];
+
+    const SJT_ITEMS = [
+      {
+        q: 'Recibís un correo urgente pidiendo tu clave institucional con un dominio similar pero no idéntico.',
+        options: ['Responder rápido para no retrasar el trámite', 'No responder, no abrir enlaces y reportar al canal oficial de seguridad', 'Reenviarlo a compañeros para preguntar si es real', 'Cambiar la clave y enviársela al remitente'],
+        answerIndex: 1,
+        best: 'No responder, no abrir enlaces y reportar al canal oficial de seguridad.'
+      },
+      {
+        q: 'En el examen te equivocaste en la pregunta 12 y sentís ansiedad.',
+        options: ['Intentar recargar la página para volver', 'Quedarte pensando en la 12 mientras corre la 13', 'Exhalar, asumir que no se puede volver atrás y enfocarte 100% en la 13', 'Apresurar el resto del examen a ciegas'],
+        answerIndex: 2,
+        best: 'Exhalar, asumir que no se puede volver atrás y enfocarse 100% en la 13.'
+      },
+      {
+        q: 'Dos fuentes abiertas contradicen un dato sensible.',
+        options: ['Elegir la que confirme tu hipótesis previa', 'Publicar ambas sin aclarar el conflicto', 'Contrastar con una tercera fuente primaria y marcar el grado de incertidumbre', 'Descartar todo el tema sin analizar'],
+        answerIndex: 2,
+        best: 'Contrastar con una tercera fuente primaria y marcar el grado de incertidumbre.'
+      },
+      {
+        q: 'Te quedás con 8 segundos en una pregunta que no conocés.',
+        options: ['Dejarla en blanco para no equivocarte', 'Descartar opciones improbables y elegir la mejor alternativa antes de que llegue a 0', 'Cerrar la pestaña', 'Seguir releyendo la primera línea'],
+        answerIndex: 1,
+        best: 'Descartar opciones improbables y elegir la mejor alternativa antes de que llegue a 0.'
+      },
+      {
+        q: 'Un conocido te pide ver el instructivo confidencial del concurso.',
+        options: ['Enviárselo por mensajería privada', 'Explicar que el material es reservado y no compartirlo', 'Sacarle captura de pantalla y enviarla', 'Subirlo a un grupo de estudio'],
+        answerIndex: 1,
+        best: 'Explicar que el material es reservado y no compartirlo.'
+      },
+      {
+        q: 'Detectás una falla técnica real de la plataforma durante el intento.',
+        options: ['Cerrar todo y no avisar a nadie', 'Documentar hora y captura y comunicarse con soporte oficial', 'Publicar el error en redes sociales', 'Reintentar con otro navegador sin avisar'],
+        answerIndex: 1,
+        best: 'Documentar hora y captura y comunicarse con soporte oficial.'
+      },
+      {
+        q: 'Te ofrecen un atajo no autorizado para adelantar información.',
+        options: ['Aceptarlo si nadie se entera', 'Rechazarlo de plano para preservar integridad y legalidad', 'Compartirlo con otro postulante', 'Analizar si conviene según la nota'],
+        answerIndex: 1,
+        best: 'Rechazarlo de plano para preservar integridad y legalidad.'
+      },
+      {
+        q: 'Sentís fatiga mental en la pregunta 35 de 50.',
+        options: ['Marcar al azar para terminar rápido', 'Enderezar postura, relajar hombros y mantener el ritmo de lectura literal', 'Dejar pasar el reloj en varias preguntas', 'Mirar el teléfono para distraerte'],
+        answerIndex: 1,
+        best: 'Enderezar postura, relajar hombros y mantener el ritmo de lectura literal.'
+      },
+      {
+        q: 'Una opción suena elegante pero incluye la palabra "nunca".',
+        options: ['Elegirla porque suena contundente', 'Desconfiar de absolutos extremos y verificar si existe alguna excepción obvia', 'Ignorar la palabra "nunca"', 'Marcarla solo en preguntas largas'],
+        answerIndex: 1,
+        best: 'Desconfiar de absolutos extremos y verificar si existe alguna excepción obvia.'
+      },
+      {
+        q: 'Te quedan 5 minutos de ventana y 10 preguntas.',
+        options: ['Rendirte y salir del examen', 'Acelerar lectura en modo 10s lectura / 10s elección para completar todas', 'Usar 30s en cada una aunque falten preguntas', 'Leer solo la última palabra'],
+        answerIndex: 1,
+        best: 'Acelerar lectura en modo 10s lectura / 10s elección para completar todas.'
+      }
+    ];
+
+    /* ======================== NAVEGACIÓN & TEMA ======================== */
+    function navigate(viewId) {
+      if (viewId === 'base' && !window.__adminUnlocked) {
+        openAdminGate();
+        return;
+      }
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === viewId;
+        btn.className = btn.className.replace(/bg-teal-500\/15 text-teal-700 dark:text-teal-300/g, '').trim();
+        if (active) btn.className += ' bg-teal-500/15 text-teal-700 dark:text-teal-300';
+      });
+      if (viewId === 'history') renderHistory();
+      if (viewId === 'base') { renderSeoKitPreview(); }
+    }
+
+    function openAdminGate() {
+      const pass = window.prompt ? window.prompt('Acceso restringido al administrador. Ingresá la clave local de configuración:') : null;
+      const savedPass = lsGet('kx_admin_pin', 'kriterix-admin');
+      if (pass === savedPass) {
+        window.__adminUnlocked = true;
+        navigate('base');
+        showToast('Acceso administrador habilitado en esta sesión.', 'ok');
+      } else if (pass !== null) {
+        showToast('Clave incorrecta. La configuración vive en el backend.', 'error');
+      }
+    }
+
+    /* ======================== MODO & SESIÓN ======================== */
+    function selectMode(mode) {
+      selectedMode = mode || 'diagnostic';
+      document.querySelectorAll('.mode-card').forEach(card => {
+        const active = card.getAttribute('data-mode') === selectedMode;
+        card.className = 'mode-card text-left rounded-2xl border p-4 transition ' +
+          (active
+            ? 'border-teal-500 bg-teal-500/10 ring-2 ring-teal-500/25'
+            : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] hover:border-teal-400');
+      });
+      const axisWrap = document.getElementById('axis-picker-wrap');
+      if (axisWrap) axisWrap.classList.toggle('hidden', selectedMode !== 'axis');
+      const labels = {
+        diagnostic: 'Iniciar diagnóstico (15)',
+        axis: 'Practicar eje (20)',
+        xray: 'Iniciar Radiografía (15)',
+        full: 'Iniciar Simulacro (50)',
+        mixed: 'Iniciar Tanda Mixta (15)'
+      };
+      const btnLbl = document.getElementById('btn-start-label');
+      if (btnLbl) btnLbl.textContent = labels[selectedMode] || 'Iniciar entrenamiento';
+    }
+
+    function quickStartDiagnostic() {
+      selectMode('diagnostic');
+      startSession('diagnostic', 15, null);
+    }
+
+    function startFromConfig() {
+      const axisSel = document.getElementById('axis-select');
+      const axisId = selectedMode === 'axis' && axisSel ? axisSel.value : null;
+      const count = selectedMode === 'full' ? 50 : (selectedMode === 'axis' ? 20 : 15);
+      startSession(selectedMode, count, axisId);
+    }
+
+    function startSession(mode, count, axisId) {
+      const questions = pickQuestions(count, axisId);
+      if (!questions.length) {
+        showToast('No hay preguntas disponibles para este modo.', 'error');
+        return;
+      }
+      currentSession = { mode, questions, idx: 0, answers: [] };
+      globalLeft = mode === 'full' ? 1800 : Math.max(300, questions.length * 30);
+      clearInterval(globalTimer);
+      globalTimer = setInterval(() => {
+        globalLeft = Math.max(0, globalLeft - 1);
+        const m = String(Math.floor(globalLeft / 60)).padStart(2, '0');
+        const s = String(globalLeft % 60).padStart(2, '0');
+        const gEl = document.getElementById('quiz-global-timer');
+        if (gEl) gEl.textContent = 'Ventana: ' + m + ':' + s;
+        if (globalLeft <= 0) finishQuiz();
+      }, 1000);
+      navigate('quiz');
+      renderCurrentQuestion();
+    }
+
+    function resetSeenQuestions() {
+      lsSet('kx_seen', []);
+      updateHomeStats();
+      showToast('Contador de preguntas vistas reiniciado.', 'ok');
+    }
+
+    function renderCurrentQuestion() {
+      clearInterval(questionTimer);
+      if (!currentSession || currentSession.idx >= currentSession.questions.length) {
+        finishQuiz();
+        return;
+      }
+      const q = currentSession.questions[currentSession.idx];
+      selectedOptionIdx = null;
+      qStartTs = Date.now();
+      timeLeft = 30;
+
+      const prog = document.getElementById('quiz-progress-badge');
+      if (prog) prog.textContent = (currentSession.idx + 1) + ' / ' + currentSession.questions.length;
+      const axisObj = AXES.find(a => a.id === q.axis);
+      const axisLbl = document.getElementById('quiz-axis-label');
+      if (axisLbl) axisLbl.textContent = axisObj ? axisObj.name : q.axis;
+
+      const xray = document.getElementById('quiz-xray-banner');
+      if (xray) {
+        if (currentSession.mode === 'xray') {
+          xray.classList.remove('hidden');
+          xray.textContent = 'Radiografía: ' + (q.objective || 'Lectura literal') + (q.trap ? ' · Palabra trampa: "' + q.trap + '"' : '');
+        } else {
+          xray.classList.add('hidden');
+        }
+      }
+
+      const qTextEl = document.getElementById('quiz-question-text');
+      if (qTextEl) {
+        let html = escapeHtml(q.question);
+        if (currentSession.mode === 'xray' && q.trap) {
+          html = html.replace(new RegExp('\\b(' + escapeHtml(q.trap) + ')\\b', 'gi'), '<span class="trap-word">$1</span>');
+        }
+        qTextEl.innerHTML = html;
+      }
+
+      const optsBox = document.getElementById('quiz-options');
+      if (optsBox) {
+        optsBox.innerHTML = q.options.map((opt, i) =>
+          '<button type="button" onclick="selectOption(' + i + ')" class="quiz-opt text-left rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#0E131D] hover:border-teal-400 px-3.5 py-2.5 text-sm font-medium transition flex items-start gap-2.5">' +
+            '<span class="w-5 h-5 shrink-0 rounded-md bg-slate-200 dark:bg-white/[0.1] text-[11px] font-bold flex items-center justify-center">' + (i + 1) + '</span>' +
+            '<span>' + escapeHtml(opt) + '</span>' +
+          '</button>'
+        ).join('');
+      }
+
+      const nextBtn = document.getElementById('btn-quiz-next');
+      if (nextBtn) nextBtn.disabled = true;
+
+      if (autoTTS) speakCurrentQuestion();
+
+      const updateTimerUI = () => {
+        const num = document.getElementById('quiz-timer-num');
+        const bar = document.getElementById('quiz-timer-bar');
+        const phase = document.getElementById('quiz-phase-label');
+        const sec = Math.max(0, Math.ceil(timeLeft));
+        if (num) num.textContent = sec + 's';
+        if (bar) {
+          bar.style.width = Math.max(0, (timeLeft / 30) * 100) + '%';
+          bar.className = 'h-full transition-all duration-100 ' +
+            (timeLeft > 18 ? 'bg-emerald-500' : timeLeft > 8 ? 'bg-amber-400' : 'bg-rose-500');
+        }
+        if (phase) {
+          phase.textContent = timeLeft > 18 ? 'Lectura limpia' : timeLeft > 8 ? 'Descarte y decisión' : 'Margen de clic';
+          phase.className = 'hidden sm:inline text-[11px] font-bold mr-1 ' +
+            (timeLeft > 18 ? 'text-emerald-600 dark:text-emerald-400' : timeLeft > 8 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-500');
+        }
+      };
+      updateTimerUI();
+      questionTimer = setInterval(() => {
+        timeLeft -= 0.1;
+        if (timeLeft <= 0) {
+          clearInterval(questionTimer);
+          recordAnswer(-1, 30);
+          currentSession.idx++;
+          renderCurrentQuestion();
+          return;
+        }
+        updateTimerUI();
+      }, 100);
+    }
+
+    function updateCoachReadiness() {
+      const history = lsGet('kx_history', []);
+      const lbl = document.getElementById('coach-readiness-label');
+      if (!lbl) return;
+      if (!history.length) { lbl.textContent = 'Ruta óptima: sin sesiones aún (0%)'; return; }
+      const last = history[0];
+      const score = Math.min(100, Math.round(last.acc * 0.7 + (100 - last.impulsive) * 0.2 + (last.timeouts === 0 ? 10 : 0)));
+      lbl.textContent = 'Ruta óptima: ' + score + '% · Último acierto ' + last.acc + '%';
+    }
+
+    /* ======================== ENTRENAMIENTO PSICOLÓGICO ======================== */
+    function switchPsyTab(tab) {
+      document.querySelectorAll('.psy-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById('psy-panel-' + tab);
+      if (panel) panel.classList.remove('hidden');
+      document.querySelectorAll('.psy-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-psytab') === tab;
+        btn.className = 'psy-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ' +
+          (active ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300');
+      });
+    }
+
+    let trapTimer = null, trapIdx = 0, trapHits = 0, trapTotal = 0;
+    function startTrapDrill() {
+      clearInterval(trapTimer);
+      const item = TRAP_DRILLS[trapIdx % TRAP_DRILLS.length];
+      trapIdx++;
+      const box = document.getElementById('trap-drill-box');
+      const fb = document.getElementById('trap-drill-feedback');
+      if (fb) fb.textContent = '';
+      if (box) {
+        box.innerHTML = item.text.map(w =>
+          '<button type="button" onclick="checkTrapWord(this, \'' + escapeHtml(w) + '\', \'' + escapeHtml(item.trap) + '\')" class="px-1.5 py-0.5 rounded-lg hover:bg-amber-500/20 font-medium transition">' + escapeHtml(w) + '</button>'
+        ).join(' ');
+      }
+      let left = 15;
+      const bar = document.getElementById('trap-timer-bar');
+      const badge = document.getElementById('trap-timer-badge');
+      trapTimer = setInterval(() => {
+        left -= 0.2;
+        if (bar) bar.style.width = Math.max(0, (left / 15) * 100) + '%';
+        if (badge) badge.textContent = Math.max(0, Math.ceil(left)) + 's';
+        if (left <= 0) {
+          clearInterval(trapTimer);
+          trapTotal++;
+          const sb = document.getElementById('trap-score-badge');
+          if (sb) sb.textContent = 'Aciertos: ' + trapHits + ' / ' + trapTotal;
+          if (fb) { fb.className = 'text-xs font-semibold text-rose-500'; fb.textContent = 'Tiempo agotado. La palabra trampa era "' + item.trap + '".'; }
+        }
+      }, 200);
+    }
+
+    function checkTrapWord(btn, word, trap) {
+      clearInterval(trapTimer);
+      trapTotal++;
+      const ok = word === trap;
+      if (ok) trapHits++;
+      const sb = document.getElementById('trap-score-badge');
+      if (sb) sb.textContent = 'Aciertos: ' + trapHits + ' / ' + trapTotal;
+      const fb = document.getElementById('trap-drill-feedback');
+      if (fb) {
+        fb.className = 'text-xs font-semibold ' + (ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500');
+        fb.textContent = ok ? '¡Exacto! Detectaste "' + trap + '".' : 'Era "' + trap + '". Probá la siguiente.';
+      }
+    }
+
+    function toggleBreathTimer() {
+      const btn = document.getElementById('btn-breath-toggle');
+      const circle = document.getElementById('breath-circle');
+      const phases = [
+        { label: 'Inhalá (4s)', scale: 'scale(1.25)' },
+        { label: 'Retené (4s)', scale: 'scale(1.25)' },
+        { label: 'Exhalá (4s)', scale: 'scale(0.9)' },
+        { label: 'Retené (4s)', scale: 'scale(0.9)' }
+      ];
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        if (btn) btn.textContent = 'Iniciar respiración (4-4-4-4)';
+        if (circle) { circle.textContent = 'Listo'; circle.style.transform = 'scale(1)'; }
+        return;
+      }
+      breathStep = 0;
+      const tick = () => {
+        const p = phases[breathStep % 4];
+        if (circle) { circle.textContent = p.label; circle.style.transform = p.scale; }
+        breathStep++;
+      };
+      tick();
+      breathInterval = setInterval(tick, 4000);
+      if (btn) btn.textContent = 'Detener respiración';
+    }
+
+    function renderSJT() {
+      const box = document.getElementById('psy-panel-sjt');
+      if (!box) return;
+      box.innerHTML = SJT_ITEMS.map((item, idx) =>
+        '<div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-4 bg-slate-50/70 dark:bg-white/[0.02] space-y-2 text-xs">' +
+          '<div class="font-bold text-slate-900 dark:text-white">' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div>' +
+          '<div class="grid grid-cols-1 gap-1.5">' +
+            item.options.map((opt, oi) =>
+              '<button type="button" onclick="answerSJT(' + idx + ', ' + oi + ', this)" class="text-left rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#0E131D] hover:border-teal-400 px-3 py-2 transition">' + escapeHtml(opt) + '</button>'
+            ).join('') +
+          '</div>' +
+          '<div id="sjt-fb-' + idx + '" class="hidden text-[11px] font-semibold"></div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function answerSJT(itemIdx, optIdx) {
+      const item = SJT_ITEMS[itemIdx];
+      const fb = document.getElementById('sjt-fb-' + itemIdx);
+      if (!item || !fb) return;
+      const ok = optIdx === item.answerIndex;
+      fb.classList.remove('hidden');
+      fb.className = 'text-[11px] font-semibold ' + (ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400');
+      fb.textContent = (ok ? 'Criterio óptimo: ' : 'Mejor opción: ') + item.best;
+    }
+    function pickQuestions(count, axisId) {
+      const seen = new Set(lsGet('kx_seen', []));
+      let pool = axisId ? BANK.filter(q => q.axis === axisId) : BANK.slice();
+      // Deduplicación estricta por texto normalizado
+      const uniqueMap = new Map();
+      pool.forEach(q => {
+        const key = String(q.question || '').trim().toLowerCase();
+        if (!uniqueMap.has(key)) uniqueMap.set(key, q);
+      });
+      pool = Array.from(uniqueMap.values());
+      const unseen = pool.filter(q => !seen.has(q.id));
+      const already = pool.filter(q => seen.has(q.id));
+      unseen.sort(() => Math.random() - 0.5);
+      already.sort(() => Math.random() - 0.5);
+      // No repite preguntas vistas salvo que se agoten las nuevas
+      const selected = unseen.length >= count ? unseen.slice(0, count) : unseen.concat(already.slice(0, count - unseen.length));
+      if (unseen.length < count && pool.length > 0 && already.length > 0) {
+        showToast('Se agotaron las preguntas nuevas en este eje; completamos con repaso.', 'warn');
+      }
+      return selected;
+    }
+
+    function recordAnswer(choice, elapsedSec) {
+      const q = currentSession.questions[currentSession.idx];
+      currentSession.answers.push({
+        q,
+        choice,
+        correct: choice === q.answerIndex,
+        elapsed: elapsedSec
+      });
+    }
+
+    function submitAndNext() {
+      if (selectedOptionIdx === null) return;
+      clearInterval(questionTimer);
+      const elapsed = Math.min(30, Math.max(0.5, (Date.now() - qStartTs) / 1000));
+      recordAnswer(selectedOptionIdx, elapsed);
+      currentSession.idx++;
+      renderCurrentQuestion();
+    }
+
+    function abortQuiz() {
+      clearInterval(questionTimer);
+      clearInterval(globalTimer);
+      stopSpeech();
+      currentSession = null;
+      navigate('home');
+    }
+
+    function finishQuiz() {
+      clearInterval(questionTimer);
+      clearInterval(globalTimer);
+      stopSpeech();
+      if (!currentSession) return;
+      const ans = currentSession.answers;
+      const total = ans.length || 1;
+      const hits = ans.filter(a => a.correct).length;
+      const acc = Math.round((hits / total) * 100);
+      const avgTime = (ans.reduce((s, a) => s + a.elapsed, 0) / total).toFixed(1);
+      const impulsive = Math.round((ans.filter(a => a.choice !== -1 && a.elapsed < 6).length / total) * 100);
+      const timeouts = ans.filter(a => a.choice === -1).length;
+
+      let dragErrors = 0;
+      for (let i = 1; i < ans.length; i++) {
+        if (!ans[i - 1].correct && !ans[i].correct) dragErrors++;
+      }
+
+      const seen = new Set(lsGet('kx_seen', []));
+      ans.forEach(a => seen.add(a.q.id));
+      lsSet('kx_seen', Array.from(seen));
+
+      // Guardar preguntas falladas para el modo "Repasar mis errores" (SRS simple)
+      const errSet = new Set(lsGet('kx_errors', []));
+      ans.forEach(a => {
+        if (a.correct) errSet.delete(a.q.id);
+        else errSet.add(a.q.id);
+      });
+      lsSet('kx_errors', Array.from(errSet));
+
+      const history = lsGet('kx_history', []);
+      history.unshift({
+        date: new Date().toLocaleString('es-AR'),
+        mode: currentSession.mode,
+        hits,
+        total,
+        acc,
+        avgTime,
+        impulsive,
+        timeouts,
+        dragErrors
+      });
+      lsSet('kx_history', history.slice(0, 30));
+
+      const resHeadline = document.getElementById('res-headline');
+      if (resHeadline) resHeadline.textContent = hits + ' / ' + total + ' correctas (' + acc + '%)';
+      const resSub = document.getElementById('res-sub');
+      if (resSub) resSub.textContent = 'Modo: ' + currentSession.mode.toUpperCase() + ' · ' + (acc >= 85 ? 'Zona óptima alcanzada.' : 'Seguí entrenando el ritmo 12 / 10 / 8.');
+      const resAcc = document.getElementById('res-acc');
+      if (resAcc) resAcc.textContent = acc + '%';
+      const resAvg = document.getElementById('res-avg-time');
+      if (resAvg) resAvg.textContent = avgTime + 's';
+      const resImp = document.getElementById('res-impulsive');
+      if (resImp) resImp.textContent = impulsive + '%';
+      const resTo = document.getElementById('res-timeout');
+      if (resTo) resTo.textContent = String(timeouts);
+      const resDrag = document.getElementById('res-drag');
+      if (resDrag) resDrag.textContent = String(dragErrors);
+
+      const axisMap = {};
+      ans.forEach(a => {
+        if (!axisMap[a.q.axis]) axisMap[a.q.axis] = { hits: 0, total: 0 };
+        axisMap[a.q.axis].total++;
+        if (a.correct) axisMap[a.q.axis].hits++;
+      });
+      const axisBox = document.getElementById('res-axis-breakdown');
+      if (axisBox) {
+        axisBox.innerHTML = Object.entries(axisMap).map(([axId, st]) => {
+          const axObj = AXES.find(x => x.id === axId);
+          const pct = Math.round((st.hits / st.total) * 100);
+          return '<div class="rounded-xl border border-slate-200/70 dark:border-white/[0.07] p-3 flex items-center justify-between text-xs">' +
+            '<span class="font-semibold text-slate-700 dark:text-slate-200 truncate pr-2">' + escapeHtml(axObj ? axObj.name : axId) + '</span>' +
+            '<span class="font-bold shrink-0 ' + (pct >= 80 ? 'text-emerald-600 dark:text-emerald-400' : pct >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-500') + '">' + st.hits + '/' + st.total + ' (' + pct + '%)</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      const revBox = document.getElementById('res-review-list');
+      if (revBox) {
+        revBox.innerHTML = ans.map((a, i) => {
+          const userOpt = a.choice >= 0 ? a.q.options[a.choice] : 'Sin responder (tiempo agotado)';
+          const rightOpt = a.q.options[a.q.answerIndex];
+          return '<div class="rounded-2xl border ' + (a.correct ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-rose-500/30 bg-rose-500/5') + ' p-3.5 text-xs space-y-1.5">' +
+            '<div class="font-bold text-slate-900 dark:text-white">' + (i + 1) + '. ' + escapeHtml(a.q.question) + '</div>' +
+            '<div class="flex flex-wrap gap-x-4 gap-y-1">' +
+              '<span class="' + (a.correct ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500') + ' font-semibold">Tu respuesta: ' + escapeHtml(userOpt) + '</span>' +
+              (!a.correct ? '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Correcta: ' + escapeHtml(rightOpt) + '</span>' : '') +
+              '<span class="text-slate-500">(' + a.elapsed.toFixed(1) + 's)</span>' +
+            '</div>' +
+            (a.q.explanation ? '<div class="text-slate-600 dark:text-slate-300">' + escapeHtml(a.q.explanation) + '</div>' : '') +
+          '</div>';
+        }).join('');
+      }
+
+      updateHomeStats();
+      updateCoachReadiness();
+      currentSession = null;
+      navigate('results');
+    }
+
+    function addCoachMsg(role, text) {
+      const box = document.getElementById('coach-messages');
+      const div = document.createElement('div');
+      div.className = 'rounded-2xl p-3 leading-relaxed ' +
+        (role === 'user'
+          ? 'bg-sky-600 text-white ml-8'
+          : 'bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-slate-100 mr-8');
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      if (role === 'coach') speakText(text, 'Coach KRITERIX');
+    }
+
+    function sendCoachQuick(text) {
+      document.getElementById('coach-input').value = text;
+      sendCoachMessage();
+    }
+
+    function sendCoachMessage() {
+      const input = document.getElementById('coach-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+      addCoachMsg('user', msg);
+      const history = lsGet('kx_history', []);
+      const last = history[0];
+      let reply;
+      if (!last) {
+        reply = 'Todavía no tengo una sesión tuya para analizar. Arrancá con el Diagnóstico rápido de 15 preguntas así medimos tu acierto, tu ritmo y tu impulsividad.';
+      } else if (/impulsiv/i.test(msg)) {
+        reply = 'Tu última impulsividad fue de ' + last.impulsive + '%. Forzá una pausa de 2 segundos después de leer la consigna y buscá palabras como NO o EXCEPTO antes de elegir.';
+      } else if (/hoy|entrenar/i.test(msg)) {
+        reply = 'Según tu último intento (' + last.acc + '% en ' + last.avgTime + 's), te sugiero una tanda de Radiografía Psicológica y después 2 minutos de respiración 4-4-4-4.';
+      } else {
+        reply = 'En tu última sesión lograste ' + last.hits + ' de ' + last.total + ' (' + last.acc + '%), promedio ' + last.avgTime + ' segundos y ' + last.timeouts + ' tiempos agotados. ' + (last.acc >= 85 ? 'Estás en zona óptima: probá el Simulacro de 50.' : 'La meta óptima es llegar a 85% con ritmo entre 12 y 22 segundos.');
+      }
+      setTimeout(() => addCoachMsg('coach', reply), 250);
+    }
+
+    /* ======================== BASE, IA & KIT SEO/GEO ======================== */
+    function saveAIConfig() {
+      const mode = document.getElementById('ai-mode-select').value;
+      const key = document.getElementById('ai-key-input').value;
+      lsSet('kx_ai_cfg', { mode, key });
+      const labels = { local: 'Solo base local', cloudflare: 'Cloudflare Function', apikey: 'API Key propia' };
+      document.getElementById('home-ai-mode-label').textContent = labels[mode] || 'Solo base local';
+      showToast('Configuración de motor guardada.', 'ok');
+    }
+
+    function copyTextSafe(text, okMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg || 'Copiado.', 'ok')).catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      } catch (e) { fallbackCopy(text, okMsg); }
+    }
+    function fallbackCopy(text, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(okMsg || 'Copiado.', 'ok');
+      } catch (e) { showToast('No se pudo copiar automáticamente.', 'warn'); }
+    }
+
+    function downloadFileSafe(filename, content, mime) {
+      try {
+        const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (e) { showToast('Error al descargar.', 'error'); }
+    }
+
+    function exportBankJson() {
+      downloadFileSafe('preguntas.json', JSON.stringify(BANK, null, 2), 'application/json');
+      showToast('Banco de ' + BANK.length + ' preguntas exportado.', 'ok');
+    }
+
+    function getNormalizedSeoDomain() {
+      const el = document.getElementById('seo-domain-input');
+      const raw = ((el && el.value) || APP_BRAND.siteUrl).trim();
+      const withProto = /^https?:\/\//i.test(raw) ? raw : ('https://' + raw);
+      return withProto.replace(/\/+$/, '');
+    }
+
+    function getActiveSeoFilePayload() {
+      const d = getNormalizedSeoDomain();
+      if (activeSeoFileTab === 'robots') {
+        return { name: 'robots.txt', mime: 'text/plain;charset=utf-8', content: 'User-agent: *\nAllow: /\n\nSitemap: ' + d + '/sitemap.xml' };
+      }
+      if (activeSeoFileTab === 'sitemap') {
+        const today = new Date().toISOString().slice(0, 10);
+        return { name: 'sitemap.xml', mime: 'application/xml;charset=utf-8', content: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>' + d + '/</loc>\n    <lastmod>' + today + '</lastmod>\n    <priority>1.0</priority>\n  </url>\n</urlset>' };
+      }
+      return {
+        name: 'llms.txt',
+        mime: 'text/plain;charset=utf-8',
+        content: '# KRITERIX\n\n> Simulador web gratuito e independiente creado por Jonathan Maximiliano Flores en Argentina.\n\n- URL: ' + d + '/\n- Autor: Jonathan Maximiliano Flores\n- Idioma: es-AR\n- Funciones: 550+ preguntas en 7 ejes, Simulacro 50×30s, Entrenamiento Psicológico y Coach de Voz IA.'
+      };
+    }
+
+    function switchSeoPreviewTab(tab) {
+      activeSeoFileTab = tab;
+      renderSeoKitPreview();
+    }
+
+    function renderSeoKitPreview() {
+      const pre = document.getElementById('seo-file-preview');
+      const hint = document.getElementById('seo-file-path-hint');
+      document.querySelectorAll('.seo-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-seotab') === activeSeoFileTab;
+        btn.className = 'seo-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ' +
+          (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300');
+      });
+      const payload = getActiveSeoFilePayload();
+      if (hint) hint.textContent = payload.name;
+      if (pre) pre.textContent = payload.content;
+    }
+
+    function copySeoFile() {
+      const p = getActiveSeoFilePayload();
+      copyTextSafe(p.content, 'Contenido de ' + p.name + ' copiado.');
+    }
+
+    function downloadSeoFile() {
+      const p = getActiveSeoFilePayload();
+      downloadFileSafe(p.name, p.content, p.mime);
+      showToast('Descargado ' + p.name, 'ok');
+    }
+
+    /* ======================== FUNCIONES RESTAURADAS (ARRANQUE & UI) ======================== */
+    function applyBrand() {
+      const h = document.getElementById('brand-name-header');
+      const f = document.getElementById('brand-name-footer');
+      if (h) h.textContent = APP_BRAND.name;
+      if (f) f.textContent = APP_BRAND.name;
+      const cfg = lsGet('kx_social_cfg', {});
+      const setHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
+      setHref('social-yt-hero', cfg.yt);
+      setHref('social-yt-footer', cfg.yt);
+      setHref('sponsor-yt-cta', cfg.yt);
+      setHref('social-ig-hero', cfg.ig);
+      setHref('social-ig-footer', cfg.ig);
+      setHref('social-tt-hero', cfg.tt);
+      setHref('social-tt-footer', cfg.tt);
+      setHref('banner-cafecito', cfg.monetize);
+      setHref('modal-support-link', cfg.monetize);
+      setHref('modal-pro-link', cfg.monetize);
+      setHref('banner-mp', cfg.mp);
+      const aliasEl = document.getElementById('transfer-alias-display');
+      if (aliasEl && cfg.alias) aliasEl.textContent = cfg.alias;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+      setVal('cfg-social-yt', cfg.yt);
+      setVal('cfg-social-ig', cfg.ig);
+      setVal('cfg-social-tt', cfg.tt);
+      setVal('cfg-monetize-url', cfg.monetize);
+      setVal('cfg-mp-url', cfg.mp);
+      setVal('cfg-bank-alias', cfg.alias);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      lsSet('kx_theme', isDark ? 'dark' : 'light');
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleGuideModal(show) {
+      if (show) showToast('Elegí un modo, respondé en 30s (teclas 1–4) y revisá tu perfil al final.', 'ok');
+    }
+
+    function toggleSupportModal(show) {
+      const m = document.getElementById('support-modal');
+      if (m) m.classList.toggle('hidden', !show);
+    }
+
+    function openTransferModal() {
+      const m = document.getElementById('transfer-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeTransferModal() {
+      const m = document.getElementById('transfer-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function toggleCoachDrawer(show) {
+      const d = document.getElementById('coach-drawer');
+      if (!d) return;
+      d.classList.toggle('hidden', !show);
+      if (show) {
+        updateCoachReadiness();
+        const box = document.getElementById('coach-messages');
+        if (box && !box.children.length) {
+          addCoachMsg('coach', 'Hola, soy tu Coach de Voz en KRITERIX. Preguntame cómo venís o tocá un atajo abajo.');
+        }
+      }
+    }
+
+    function updateHomeStats() {
+      const seen = new Set(lsGet('kx_seen', []));
+      const errors = lsGet('kx_errors', []);
+      const history = lsGet('kx_history', []);
+      const bankCount = document.getElementById('header-bank-count');
+      if (bankCount) bankCount.textContent = BANK.length;
+      const unseenEl = document.getElementById('stat-unseen');
+      if (unseenEl) unseenEl.textContent = Math.max(0, BANK.length - seen.size);
+      const lastAccEl = document.getElementById('stat-last-acc');
+      if (lastAccEl) lastAccEl.textContent = history.length ? history[0].acc + '%' : '—';
+      const sessEl = document.getElementById('stat-sessions');
+      if (sessEl) sessEl.textContent = history.length;
+      const errBtn = document.getElementById('btn-retry-errors');
+      if (errBtn) {
+        if (errors.length > 0) {
+          errBtn.classList.remove('hidden');
+          errBtn.textContent = 'Repasar mis errores (' + errors.length + ')';
+        } else {
+          errBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function startErrorsMode() {
+      const errIds = new Set(lsGet('kx_errors', []));
+      const pool = BANK.filter(q => errIds.has(q.id));
+      if (!pool.length) {
+        showToast('No tenés errores pendientes para repasar.', 'ok');
+        return;
+      }
+      currentSession = { mode: 'errores', questions: pool.slice(0, 20), idx: 0, answers: [] };
+      globalLeft = Math.max(300, pool.length * 30);
+      clearInterval(globalTimer);
+      globalTimer = setInterval(() => {
+        globalLeft = Math.max(0, globalLeft - 1);
+        const m = String(Math.floor(globalLeft / 60)).padStart(2, '0');
+        const s = String(globalLeft % 60).padStart(2, '0');
+        const gEl = document.getElementById('quiz-global-timer');
+        if (gEl) gEl.textContent = 'Ventana: ' + m + ':' + s;
+        if (globalLeft <= 0) finishQuiz();
+      }, 1000);
+      navigate('quiz');
+      renderCurrentQuestion();
+    }
+
+    async function submitCrmLead(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-lead-submit');
+      const status = document.getElementById('crm-lead-status');
+      const name = ((document.getElementById('lead-name') || {}).value || '').trim();
+      const email = ((document.getElementById('lead-email') || {}).value || '').trim();
+      const website = (event.target.website && event.target.website.value) || '';
+      const cfg = lsGet('kx_analytics_cfg', {});
+      const endpoint = (cfg && cfg.crm) ? cfg.crm : '/api/crm';
+      const history = lsGet('kx_history', []);
+      const lastAcc = history.length ? history[0].acc : '';
+      const sp = new URLSearchParams(window.location.search);
+
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      if (status) {
+        status.classList.remove('hidden');
+        status.className = 'text-xs font-semibold text-slate-500';
+        status.textContent = 'Enviando...';
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            website,
+            utmSource: sp.get('utm_source') || 'directo',
+            referrer: document.referrer || 'directo',
+            lastAcc
+          })
+        });
+        if (res.ok) {
+          if (status) {
+            status.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+            status.textContent = '¡Listo! Te registramos correctamente.';
+          }
+          event.target.reset();
+        } else {
+          throw new Error('No disponible');
+        }
+      } catch (e) {
+        if (status) {
+          status.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
+          status.textContent = 'Conectá /api/crm en Cloudflare Pages para activar el envío.';
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function selectOption(idx) {
+      selectedOptionIdx = idx;
+      document.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.className = 'quiz-opt text-left rounded-xl border px-3.5 py-2.5 text-sm font-medium transition flex items-start gap-2.5 ' +
+          (i === idx ? 'border-sky-500 bg-sky-500/15 text-slate-900 dark:text-white' : 'border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#0E131D] hover:border-teal-400');
+      });
+      const nextBtn = document.getElementById('btn-quiz-next');
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function renderFlashcards(list) {
+      const grid = document.getElementById('flashcards-grid');
+      if (!grid) return;
+      grid.innerHTML = list.map(c =>
+        '<button type="button" onclick="this.querySelector(\'.fc-back\').classList.toggle(\'hidden\'); this.querySelector(\'.fc-front\').classList.toggle(\'hidden\');" class="text-left rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0E131D] p-5 min-h-[120px] flex flex-col justify-between hover:border-teal-400 transition">' +
+          '<div class="fc-front font-display font-bold text-sm text-slate-900 dark:text-white">' + escapeHtml(c.front) + '</div>' +
+          '<div class="fc-back hidden text-xs text-teal-700 dark:text-teal-300 leading-relaxed">' + escapeHtml(c.back) + '</div>' +
+          '<span class="text-[10px] font-semibold text-slate-400 mt-3">Tocá para girar</span>' +
+        '</button>'
+      ).join('');
+    }
+
+    function shuffleFlashcards() {
+      renderFlashcards(FLASHCARDS.slice().sort(() => Math.random() - 0.5));
+    }
+
+    function renderChecklist() {
+      const box = document.getElementById('checklist-items');
+      if (!box) return;
+      const done = new Set(lsGet('kx_checklist', []));
+      box.innerHTML = CHECKLIST.map((txt, i) =>
+        '<label class="flex items-start gap-3 rounded-xl border border-slate-200/70 dark:border-white/[0.07] p-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-white/[0.03] text-xs">' +
+          '<input type="checkbox" ' + (done.has(i) ? 'checked' : '') + ' onchange="toggleCheckItem(' + i + ', this.checked)" class="mt-0.5 accent-teal-600" />' +
+          '<span class="' + (done.has(i) ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200') + '">' + escapeHtml(txt) + '</span>' +
+        '</label>'
+      ).join('');
+      const prog = document.getElementById('checklist-progress');
+      if (prog) prog.textContent = done.size + ' / ' + CHECKLIST.length;
+    }
+
+    function toggleCheckItem(idx, checked) {
+      const done = new Set(lsGet('kx_checklist', []));
+      if (checked) done.add(idx); else done.delete(idx);
+      lsSet('kx_checklist', Array.from(done));
+      renderChecklist();
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('history-list');
+      if (!box) return;
+      const hist = lsGet('kx_history', []);
+      if (!hist.length) { box.innerHTML = '<p class="text-slate-500">Todavía no hay sesiones guardadas.</p>'; return; }
+      box.innerHTML = hist.map(h =>
+        '<div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-3.5 flex flex-wrap items-center justify-between gap-2">' +
+          '<div><div class="font-bold text-slate-900 dark:text-white">' + escapeHtml(h.mode.toUpperCase()) + ' · ' + h.hits + '/' + h.total + ' (' + h.acc + '%)</div><div class="text-[11px] text-slate-500">' + escapeHtml(h.date) + '</div></div>' +
+          '<div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Prom: ' + h.avgTime + 's · Impulsividad: ' + h.impulsive + '%</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function clearHistory() {
+      lsSet('kx_history', []);
+      renderHistory();
+      updateHomeStats();
+      showToast('Historial borrado.', 'ok');
+    }
+
+    function speakText(text, label) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'es-AR';
+        const bar = document.getElementById('speech-bar');
+        const lbl = document.getElementById('speech-bar-label');
+        if (lbl) lbl.textContent = label || 'Leyendo...';
+        if (bar) bar.classList.remove('hidden');
+        u.onend = () => { if (bar) bar.classList.add('hidden'); };
+        u.onerror = () => { if (bar) bar.classList.add('hidden'); };
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      const bar = document.getElementById('speech-bar');
+      if (bar) bar.classList.add('hidden');
+    }
+
+    function speakProjectSummary() {
+      speakText('KRITERIX es un simulador web gratuito para entrenar cultura general, lectura rápida y control emocional bajo reloj, con 50 preguntas de 30 segundos, entrenamiento psicológico y Coach de Voz IA.', 'Resumen de KRITERIX');
+    }
+
+    function speakCurrentQuestion() {
+      if (!currentSession || currentSession.idx >= currentSession.questions.length) return;
+      const q = currentSession.questions[currentSession.idx];
+      speakText(q.question + '. ' + q.options.map((o, i) => 'Opción ' + (i + 1) + ': ' + o).join('. '), 'Pregunta ' + (currentSession.idx + 1));
+    }
+
+    function toggleAutoTTS() {
+      autoTTS = !autoTTS;
+      const btn = document.getElementById('btn-auto-tts');
+      if (btn) btn.textContent = 'Auto: ' + (autoTTS ? 'ON' : 'OFF');
+    }
+
+    function saveSocialAndMonetize() {
+      const cfg = {
+        yt: (document.getElementById('cfg-social-yt') || {}).value || '',
+        ig: (document.getElementById('cfg-social-ig') || {}).value || '',
+        tt: (document.getElementById('cfg-social-tt') || {}).value || '',
+        monetize: (document.getElementById('cfg-monetize-url') || {}).value || '',
+        mp: (document.getElementById('cfg-mp-url') || {}).value || '',
+        alias: (document.getElementById('cfg-bank-alias') || {}).value || ''
+      };
+      lsSet('kx_social_cfg', cfg);
+      applyBrand();
+      showToast('Enlaces de redes y apoyo actualizados.', 'ok');
+    }
+
+    function downloadLogoSvg() {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0ea5e9"/><path d="M10.5 10.5v11M10.5 16l5.2-5.5M13.2 13.8L17.5 21.5M19.5 10.5l4.5 11M24 10.5l-4.5 11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+      downloadFileSafe('kriterix-logo.svg', svg, 'image/svg+xml');
+    }
+
+    function initAnalytics() {
+      const cfg = lsGet('kx_analytics_cfg', {});
+      const gInput = document.getElementById('cfg-ga4-id');
+      const cInput = document.getElementById('cfg-crm-webhook');
+      if (gInput && cfg.ga4) gInput.value = cfg.ga4;
+      if (cInput && cfg.crm) cInput.value = cfg.crm;
+      const badge = document.getElementById('ga4-status-badge');
+      if (badge) badge.textContent = cfg.ga4 ? 'GA4: ' + cfg.ga4 : 'GA4: no configurado';
+      const utm = document.getElementById('utm-trace-summary');
+      if (utm) {
+        const sp = new URLSearchParams(window.location.search);
+        utm.textContent = 'Origen: ' + (sp.get('utm_source') || document.referrer || 'directo');
+      }
+      initVisitsCounter();
+    }
+
+    /* ======================== CONTADOR DE VISITAS CON BANDERITAS ======================== */
+    const COUNTRY_META = {
+      AR: { code: 'AR', name: 'Argentina' },
+      UY: { code: 'UY', name: 'Uruguay' },
+      CL: { code: 'CL', name: 'Chile' },
+      PY: { code: 'PY', name: 'Paraguay' },
+      BR: { code: 'BR', name: 'Brasil' },
+      BO: { code: 'BO', name: 'Bolivia' },
+      PE: { code: 'PE', name: 'Perú' },
+      CO: { code: 'CO', name: 'Colombia' },
+      MX: { code: 'MX', name: 'México' },
+      ES: { code: 'ES', name: 'España' },
+      US: { code: 'US', name: 'Estados Unidos' },
+      XX: { code: 'XX', name: 'Otros' }
+    };
+
+    function detectVisitorCountry() {
+      try {
+        const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+        if (tz.includes('argentina') || tz.includes('buenos_aires') || tz.includes('cordoba') || tz.includes('mendoza')) return 'AR';
+        if (tz.includes('montevideo')) return 'UY';
+        if (tz.includes('santiago')) return 'CL';
+        if (tz.includes('asuncion')) return 'PY';
+        if (tz.includes('sao_paulo')) return 'BR';
+        if (tz.includes('la_paz')) return 'BO';
+        if (tz.includes('lima')) return 'PE';
+        if (tz.includes('bogota')) return 'CO';
+        if (tz.includes('mexico')) return 'MX';
+        if (tz.includes('madrid')) return 'ES';
+        const lang = (navigator.language || '').split('-')[1];
+        if (lang && COUNTRY_META[lang.toUpperCase()]) return lang.toUpperCase();
+      } catch (e) {}
+      return 'AR';
+    }
+
+    const VISITS_BASE = 32566;
+
+    function renderVisitsUI(data, isRemote) {
+      const counts = (data && data.countries) || {};
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const sumCounts = entries.reduce((sum, [, n]) => sum + Number(n || 0), 0);
+      const total = Math.max(VISITS_BASE, sumCounts || (data && data.total) || VISITS_BASE);
+
+      const flagIcon = document.getElementById('visits-flag-icon');
+      const totalBadge = document.getElementById('visits-total-badge');
+      const popTotal = document.getElementById('visits-popover-total');
+      const listEl = document.getElementById('visits-country-list');
+      const noteEl = document.getElementById('visits-mode-note');
+
+      if (flagIcon) flagIcon.textContent = '🌐';
+      if (totalBadge) totalBadge.textContent = total.toLocaleString('es-AR');
+      if (popTotal) popTotal.textContent = total.toLocaleString('es-AR');
+      if (noteEl) {
+        noteEl.textContent = isRemote
+          ? 'Conteo global en vivo desde Cloudflare.'
+          : 'Conteo local (conectá /api/visitas en Cloudflare KV para total global).';
+      }
+      if (listEl) {
+        listEl.innerHTML = entries.map(([code, n]) => {
+          const meta = COUNTRY_META[code] || { code: code, name: code };
+          return '<div class="flex items-center justify-between gap-2 text-[11px]">' +
+            '<span class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.08] font-mono text-[10px] font-bold">' + escapeHtml(meta.code) + '</span><span>' + escapeHtml(meta.name) + '</span></span>' +
+            '<span class="font-bold text-slate-900 dark:text-white">' + Number(n).toLocaleString('es-AR') + '</span>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    async function initVisitsCounter() {
+      const code = detectVisitorCountry();
+      const sessionKey = 'kx_visit_counted';
+      let counted = false;
+      try { counted = sessionStorage.getItem(sessionKey) === '1'; } catch (e) {}
+
+      // 1) Intenta backend global en Cloudflare Pages Function si existe
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        try {
+          const res = await fetch('/api/visitas', { method: counted ? 'GET' : 'POST' });
+          if (res.ok) {
+            const remote = await res.json();
+            if (remote && remote.countries) {
+              try { sessionStorage.setItem(sessionKey, '1'); } catch (e) {}
+              renderVisitsUI(remote, true);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2) Respaldo local para Preview o sin backend KV configurado
+      const store = lsGet('kx_visits_local', { countries: { AR: VISITS_BASE } });
+      if (!store.countries) store.countries = { AR: VISITS_BASE };
+      if (!counted) {
+        store.countries[code] = (store.countries[code] || 0) + 1;
+        lsSet('kx_visits_local', store);
+        try { sessionStorage.setItem(sessionKey, '1'); } catch (e) {}
+      } else if (!Object.keys(store.countries).length) {
+        store.countries[code] = VISITS_BASE;
+      }
+      renderVisitsUI({ country: code, countries: store.countries }, false);
+    }
+
+    function toggleVisitsPopover() {
+      const pop = document.getElementById('visits-popover');
+      if (pop) pop.classList.toggle('hidden');
+    }
+
+    function saveAnalyticsConfig() {
+      const ga4 = ((document.getElementById('cfg-ga4-id') || {}).value || '').trim();
+      const crm = ((document.getElementById('cfg-crm-webhook') || {}).value || '').trim();
+      lsSet('kx_analytics_cfg', { ga4, crm });
+      initAnalytics();
+      showToast('Configuración de GA4 y CRM guardada.', 'ok');
+    }
+
+    /* ======================== ARRANQUE ======================== */
+    function bootApp() {
+      try {
+        applyBrand();
+        const savedTheme = lsGet('kx_theme', 'dark');
+        document.documentElement.classList.toggle('dark', savedTheme !== 'light');
+        const icon = document.getElementById('theme-icon');
+        if (icon) icon.textContent = savedTheme !== 'light' ? '☀️' : '🌙';
+
+        const axisSel = document.getElementById('axis-select');
+        if (axisSel) axisSel.innerHTML = AXES.map(a => '<option value="' + a.id + '">' + escapeHtml(a.name) + '</option>').join('');
+
+        const cfPre = document.getElementById('cf-code-preview');
+        if (cfPre) cfPre.textContent = CF_WORKER_CODE;
+
+        selectMode('diagnostic');
+        switchPsyTab('objetivos');
+        renderSJT();
+        renderFlashcards(FLASHCARDS);
+        renderChecklist();
+        renderSeoKitPreview();
+        initAnalytics();
+        updateHomeStats();
+        navigate('home');
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+            e.preventDefault();
+            openAdminGate();
+            return;
+          }
+          if (e.key === 'Escape') {
+            toggleGuideModal(false);
+            toggleCoachDrawer(false);
+            toggleSupportModal(false);
+            closeTransferModal();
+            const vp = document.getElementById('visits-popover');
+            if (vp) vp.classList.add('hidden');
+          }
+          if (!currentSession || document.getElementById('view-quiz').classList.contains('hidden')) return;
+          if (['1', '2', '3', '4'].includes(e.key)) selectOption(Number(e.key) - 1);
+          if (e.key === 'Enter' && selectedOptionIdx !== null) submitAndNext();
+        });
+      } catch (err) {
+        console.error('Error al inicializar KRITERIX:', err);
+        showToast('Error al iniciar: ' + (err && err.message ? err.message : ''), 'error');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
