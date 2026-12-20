@@ -811,7 +811,7 @@
               <span id="visits-popover-total" class="px-2 py-0.5 rounded-lg bg-teal-500/15 text-teal-600 dark:text-teal-300 font-extrabold">32.566</span>
             </div>
             <div id="visits-country-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
-            <div id="visits-mode-note" class="text-[10px] text-slate-400 pt-1 border-t border-slate-100 dark:border-white/[0.06]">Conteo local (conectá /api/visitas en Cloudflare KV para total global).</div>
+            <div id="visits-mode-note" class="text-[10px] text-slate-400 pt-1 border-t border-slate-100 dark:border-white/[0.06]">Visitas registradas por país.</div>
           </div>
         </div>
       </div>
@@ -1121,942 +1121,26 @@
 
     const BANK = buildQuestionBank();
 
-    /* ======================== ESTADO GLOBAL ======================== */
-    let selectedMode = 'diagnostic';
-    let mfaDelayMin = 0;
-    let currentSession = null;
-    let questionTimer = null;
-    let globalTimer = null;
-    let timeLeft = 30;
-    let globalLeft = 1800;
-    let qStartTs = 0;
-    let selectedOptionIdx = null;
-    let autoTTS = false;
-    var activeSeoFileTab = 'llms';
-    let breathInterval = null;
-    let breathStep = 0;
-
-    const FLASHCARDS = [
-      { front: 'Ley de Inteligencia Nacional', back: 'Ley N.º 25.520 (art. 16 bis: información clasificada y reserva).' },
-      { front: 'Ritmo óptimo por pregunta', back: '12s leer + 10s descartar y elegir + 8s margen de clic.' },
-      { front: 'Mandato presidencial argentino', back: '4 años con una reelección inmediata (reforma 1994).' },
-      { front: 'Senadores por provincia y CABA', back: '3 senadores (2 mayoría + 1 primera minoría).' },
-      { front: 'OSINT vs OPSEC', back: 'OSINT: fuentes abiertas. OPSEC: protección de operaciones y datos críticos.' },
-      { front: 'Premios Nobel argentinos', back: 'Saavedra Lamas (1936), Houssay (1947), Leloir (1970), Pérez Esquivel (1980), Milstein (1984).' }
-    ];
-
-    const CHECKLIST = [
-      'PC o notebook cargada y conectada a corriente',
-      'Conexión a internet estable (preferentemente por cable)',
-      'Correo de acceso abierto en otra pestaña y probado',
-      'Revisar carpetas Spam y Promociones antes del horario',
-      'Tener usuario, contraseña y URL guardados a mano',
-      'Cerrar pestañas pesadas y notificaciones distractivas',
-      'Verificar tecla Bloq Mayús apagada al iniciar sesión',
-      'Leer Términos y Condiciones antes de empezar',
-      'Aplicar regla 12 / 10 / 8 y no quedarse trabado',
-      'Hacer 1 minuto de respiración 4-4-4-4 antes de ingresar'
-    ];
-
-    const TRAP_DRILLS = [
-      { text: ['¿Cuál', 'de', 'las', 'siguientes', 'opciones', 'NO', 'corresponde', 'al', 'Poder', 'Legislativo?'], trap: 'NO' },
-      { text: ['Todos', 'los', 'siguientes', 'países', 'limitan', 'con', 'Argentina', 'EXCEPTO', 'uno:'], trap: 'EXCEPTO' },
-      { text: ['Identificá', 'la', 'afirmación', 'INCORRECTA', 'sobre', 'el', 'ciclo', 'de', 'inteligencia:'], trap: 'INCORRECTA' },
-      { text: ['Según', 'la', 'regla', 'de', 'OPSEC,', 'es', 'SIEMPRE', 'conveniente', 'evitar', 'filtraciones:'], trap: 'SIEMPRE' }
-    ];
-
-    const SJT_ITEMS = [
-      {
-        q: 'Recibís un correo urgente pidiendo tu clave institucional con un dominio similar pero no idéntico.',
-        options: ['Responder rápido para no retrasar el trámite', 'No responder, no abrir enlaces y reportar al canal oficial de seguridad', 'Reenviarlo a compañeros para preguntar si es real', 'Cambiar la clave y enviársela al remitente'],
-        answerIndex: 1,
-        best: 'No responder, no abrir enlaces y reportar al canal oficial de seguridad.'
-      },
-      {
-        q: 'En el examen te equivocaste en la pregunta 12 y sentís ansiedad.',
-        options: ['Intentar recargar la página para volver', 'Quedarte pensando en la 12 mientras corre la 13', 'Exhalar, asumir que no se puede volver atrás y enfocarte 100% en la 13', 'Apresurar el resto del examen a ciegas'],
-        answerIndex: 2,
-        best: 'Exhalar, asumir que no se puede volver atrás y enfocarse 100% en la 13.'
-      },
-      {
-        q: 'Dos fuentes abiertas contradicen un dato sensible.',
-        options: ['Elegir la que confirme tu hipótesis previa', 'Publicar ambas sin aclarar el conflicto', 'Contrastar con una tercera fuente primaria y marcar el grado de incertidumbre', 'Descartar todo el tema sin analizar'],
-        answerIndex: 2,
-        best: 'Contrastar con una tercera fuente primaria y marcar el grado de incertidumbre.'
-      },
-      {
-        q: 'Te quedás con 8 segundos en una pregunta que no conocés.',
-        options: ['Dejarla en blanco para no equivocarte', 'Descartar opciones improbables y elegir la mejor alternativa antes de que llegue a 0', 'Cerrar la pestaña', 'Seguir releyendo la primera línea'],
-        answerIndex: 1,
-        best: 'Descartar opciones improbables y elegir la mejor alternativa antes de que llegue a 0.'
-      },
-      {
-        q: 'Un conocido te pide ver el instructivo confidencial del concurso.',
-        options: ['Enviárselo por mensajería privada', 'Explicar que el material es reservado y no compartirlo', 'Sacarle captura de pantalla y enviarla', 'Subirlo a un grupo de estudio'],
-        answerIndex: 1,
-        best: 'Explicar que el material es reservado y no compartirlo.'
-      },
-      {
-        q: 'Detectás una falla técnica real de la plataforma durante el intento.',
-        options: ['Cerrar todo y no avisar a nadie', 'Documentar hora y captura y comunicarse con soporte oficial', 'Publicar el error en redes sociales', 'Reintentar con otro navegador sin avisar'],
-        answerIndex: 1,
-        best: 'Documentar hora y captura y comunicarse con soporte oficial.'
-      },
-      {
-        q: 'Te ofrecen un atajo no autorizado para adelantar información.',
-        options: ['Aceptarlo si nadie se entera', 'Rechazarlo de plano para preservar integridad y legalidad', 'Compartirlo con otro postulante', 'Analizar si conviene según la nota'],
-        answerIndex: 1,
-        best: 'Rechazarlo de plano para preservar integridad y legalidad.'
-      },
-      {
-        q: 'Sentís fatiga mental en la pregunta 35 de 50.',
-        options: ['Marcar al azar para terminar rápido', 'Enderezar postura, relajar hombros y mantener el ritmo de lectura literal', 'Dejar pasar el reloj en varias preguntas', 'Mirar el teléfono para distraerte'],
-        answerIndex: 1,
-        best: 'Enderezar postura, relajar hombros y mantener el ritmo de lectura literal.'
-      },
-      {
-        q: 'Una opción suena elegante pero incluye la palabra "nunca".',
-        options: ['Elegirla porque suena contundente', 'Desconfiar de absolutos extremos y verificar si existe alguna excepción obvia', 'Ignorar la palabra "nunca"', 'Marcarla solo en preguntas largas'],
-        answerIndex: 1,
-        best: 'Desconfiar de absolutos extremos y verificar si existe alguna excepción obvia.'
-      },
-      {
-        q: 'Te quedan 5 minutos de ventana y 10 preguntas.',
-        options: ['Rendirte y salir del examen', 'Acelerar lectura en modo 10s lectura / 10s elección para completar todas', 'Usar 30s en cada una aunque falten preguntas', 'Leer solo la última palabra'],
-        answerIndex: 1,
-        best: 'Acelerar lectura en modo 10s lectura / 10s elección para completar todas.'
-      }
-    ];
-
-    /* ======================== NAVEGACIÓN & TEMA ======================== */
-    function navigate(viewId) {
-      if (viewId === 'base' && !window.__adminUnlocked) {
-        openAdminGate();
-        return;
-      }
-      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-      const target = document.getElementById('view-' + viewId);
-      if (target) target.classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.getAttribute('data-nav') === viewId;
-        btn.className = btn.className.replace(/bg-teal-500\/15 text-teal-700 dark:text-teal-300/g, '').trim();
-        if (active) btn.className += ' bg-teal-500/15 text-teal-700 dark:text-teal-300';
-      });
-      if (viewId === 'history') renderHistory();
-      if (viewId === 'base') { renderSeoKitPreview(); }
-    }
-
-    function openAdminGate() {
-      const pass = window.prompt ? window.prompt('Acceso restringido al administrador. Ingresá la clave local de configuración:') : null;
-      const savedPass = lsGet('kx_admin_pin', 'kriterix-admin');
-      if (pass === savedPass) {
-        window.__adminUnlocked = true;
-        navigate('base');
-        showToast('Acceso administrador habilitado en esta sesión.', 'ok');
-      } else if (pass !== null) {
-        showToast('Clave incorrecta. La configuración vive en el backend.', 'error');
-      }
-    }
-
-    /* ======================== MODO & SESIÓN ======================== */
-    function selectMode(mode) {
-      selectedMode = mode || 'diagnostic';
-      document.querySelectorAll('.mode-card').forEach(card => {
-        const active = card.getAttribute('data-mode') === selectedMode;
-        card.className = 'mode-card text-left rounded-2xl border p-4 transition ' +
-          (active
-            ? 'border-teal-500 bg-teal-500/10 ring-2 ring-teal-500/25'
-            : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] hover:border-teal-400');
-      });
-      const axisWrap = document.getElementById('axis-picker-wrap');
-      if (axisWrap) axisWrap.classList.toggle('hidden', selectedMode !== 'axis');
-      const labels = {
-        diagnostic: 'Iniciar diagnóstico (15)',
-        axis: 'Practicar eje (20)',
-        xray: 'Iniciar Radiografía (15)',
-        full: 'Iniciar Simulacro (50)',
-        mixed: 'Iniciar Tanda Mixta (15)'
-      };
-      const btnLbl = document.getElementById('btn-start-label');
-      if (btnLbl) btnLbl.textContent = labels[selectedMode] || 'Iniciar entrenamiento';
-    }
-
-    function quickStartDiagnostic() {
-      selectMode('diagnostic');
-      startSession('diagnostic', 15, null);
-    }
-
-    function startFromConfig() {
-      const axisSel = document.getElementById('axis-select');
-      const axisId = selectedMode === 'axis' && axisSel ? axisSel.value : null;
-      const count = selectedMode === 'full' ? 50 : (selectedMode === 'axis' ? 20 : 15);
-      startSession(selectedMode, count, axisId);
-    }
-
-    function startSession(mode, count, axisId) {
-      const questions = pickQuestions(count, axisId);
-      if (!questions.length) {
-        showToast('No hay preguntas disponibles para este modo.', 'error');
-        return;
-      }
-      currentSession = { mode, questions, idx: 0, answers: [] };
-      globalLeft = mode === 'full' ? 1800 : Math.max(300, questions.length * 30);
-      clearInterval(globalTimer);
-      globalTimer = setInterval(() => {
-        globalLeft = Math.max(0, globalLeft - 1);
-        const m = String(Math.floor(globalLeft / 60)).padStart(2, '0');
-        const s = String(globalLeft % 60).padStart(2, '0');
-        const gEl = document.getElementById('quiz-global-timer');
-        if (gEl) gEl.textContent = 'Ventana: ' + m + ':' + s;
-        if (globalLeft <= 0) finishQuiz();
-      }, 1000);
-      navigate('quiz');
-      renderCurrentQuestion();
-    }
-
-    function resetSeenQuestions() {
-      lsSet('kx_seen', []);
-      updateHomeStats();
-      showToast('Contador de preguntas vistas reiniciado.', 'ok');
-    }
-
-    function renderCurrentQuestion() {
-      clearInterval(questionTimer);
-      if (!currentSession || currentSession.idx >= currentSession.questions.length) {
-        finishQuiz();
-        return;
-      }
-      const q = currentSession.questions[currentSession.idx];
-      selectedOptionIdx = null;
-      qStartTs = Date.now();
-      timeLeft = 30;
-
-      const prog = document.getElementById('quiz-progress-badge');
-      if (prog) prog.textContent = (currentSession.idx + 1) + ' / ' + currentSession.questions.length;
-      const axisObj = AXES.find(a => a.id === q.axis);
-      const axisLbl = document.getElementById('quiz-axis-label');
-      if (axisLbl) axisLbl.textContent = axisObj ? axisObj.name : q.axis;
-
-      const xray = document.getElementById('quiz-xray-banner');
-      if (xray) {
-        if (currentSession.mode === 'xray') {
-          xray.classList.remove('hidden');
-          xray.textContent = 'Radiografía: ' + (q.objective || 'Lectura literal') + (q.trap ? ' · Palabra trampa: "' + q.trap + '"' : '');
-        } else {
-          xray.classList.add('hidden');
-        }
-      }
-
-      const qTextEl = document.getElementById('quiz-question-text');
-      if (qTextEl) {
-        let html = escapeHtml(q.question);
-        if (currentSession.mode === 'xray' && q.trap) {
-          html = html.replace(new RegExp('\\b(' + escapeHtml(q.trap) + ')\\b', 'gi'), '<span class="trap-word">$1</span>');
-        }
-        qTextEl.innerHTML = html;
-      }
-
-      const optsBox = document.getElementById('quiz-options');
-      if (optsBox) {
-        optsBox.innerHTML = q.options.map((opt, i) =>
-          '<button type="button" onclick="selectOption(' + i + ')" class="quiz-opt text-left rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#0E131D] hover:border-teal-400 px-3.5 py-2.5 text-sm font-medium transition flex items-start gap-2.5">' +
-            '<span class="w-5 h-5 shrink-0 rounded-md bg-slate-200 dark:bg-white/[0.1] text-[11px] font-bold flex items-center justify-center">' + (i + 1) + '</span>' +
-            '<span>' + escapeHtml(opt) + '</span>' +
-          '</button>'
-        ).join('');
-      }
-
-      const nextBtn = document.getElementById('btn-quiz-next');
-      if (nextBtn) nextBtn.disabled = true;
-
-      if (autoTTS) speakCurrentQuestion();
-
-      const updateTimerUI = () => {
-        const num = document.getElementById('quiz-timer-num');
-        const bar = document.getElementById('quiz-timer-bar');
-        const phase = document.getElementById('quiz-phase-label');
-        const sec = Math.max(0, Math.ceil(timeLeft));
-        if (num) num.textContent = sec + 's';
-        if (bar) {
-          bar.style.width = Math.max(0, (timeLeft / 30) * 100) + '%';
-          bar.className = 'h-full transition-all duration-100 ' +
-            (timeLeft > 18 ? 'bg-emerald-500' : timeLeft > 8 ? 'bg-amber-400' : 'bg-rose-500');
-        }
-        if (phase) {
-          phase.textContent = timeLeft > 18 ? 'Lectura limpia' : timeLeft > 8 ? 'Descarte y decisión' : 'Margen de clic';
-          phase.className = 'hidden sm:inline text-[11px] font-bold mr-1 ' +
-            (timeLeft > 18 ? 'text-emerald-600 dark:text-emerald-400' : timeLeft > 8 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-500');
-        }
-      };
-      updateTimerUI();
-      questionTimer = setInterval(() => {
-        timeLeft -= 0.1;
-        if (timeLeft <= 0) {
-          clearInterval(questionTimer);
-          recordAnswer(-1, 30);
-          currentSession.idx++;
-          renderCurrentQuestion();
-          return;
-        }
-        updateTimerUI();
-      }, 100);
-    }
-
-    function updateCoachReadiness() {
-      const history = lsGet('kx_history', []);
-      const lbl = document.getElementById('coach-readiness-label');
-      if (!lbl) return;
-      if (!history.length) { lbl.textContent = 'Ruta óptima: sin sesiones aún (0%)'; return; }
-      const last = history[0];
-      const score = Math.min(100, Math.round(last.acc * 0.7 + (100 - last.impulsive) * 0.2 + (last.timeouts === 0 ? 10 : 0)));
-      lbl.textContent = 'Ruta óptima: ' + score + '% · Último acierto ' + last.acc + '%';
-    }
-
-    /* ======================== ENTRENAMIENTO PSICOLÓGICO ======================== */
-    function switchPsyTab(tab) {
-      document.querySelectorAll('.psy-panel').forEach(p => p.classList.add('hidden'));
-      const panel = document.getElementById('psy-panel-' + tab);
-      if (panel) panel.classList.remove('hidden');
-      document.querySelectorAll('.psy-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-psytab') === tab;
-        btn.className = 'psy-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ' +
-          (active ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300');
-      });
-    }
-
-    let trapTimer = null, trapIdx = 0, trapHits = 0, trapTotal = 0;
-    function startTrapDrill() {
-      clearInterval(trapTimer);
-      const item = TRAP_DRILLS[trapIdx % TRAP_DRILLS.length];
-      trapIdx++;
-      const box = document.getElementById('trap-drill-box');
-      const fb = document.getElementById('trap-drill-feedback');
-      if (fb) fb.textContent = '';
-      if (box) {
-        box.innerHTML = item.text.map(w =>
-          '<button type="button" onclick="checkTrapWord(this, \'' + escapeHtml(w) + '\', \'' + escapeHtml(item.trap) + '\')" class="px-1.5 py-0.5 rounded-lg hover:bg-amber-500/20 font-medium transition">' + escapeHtml(w) + '</button>'
-        ).join(' ');
-      }
-      let left = 15;
-      const bar = document.getElementById('trap-timer-bar');
-      const badge = document.getElementById('trap-timer-badge');
-      trapTimer = setInterval(() => {
-        left -= 0.2;
-        if (bar) bar.style.width = Math.max(0, (left / 15) * 100) + '%';
-        if (badge) badge.textContent = Math.max(0, Math.ceil(left)) + 's';
-        if (left <= 0) {
-          clearInterval(trapTimer);
-          trapTotal++;
-          const sb = document.getElementById('trap-score-badge');
-          if (sb) sb.textContent = 'Aciertos: ' + trapHits + ' / ' + trapTotal;
-          if (fb) { fb.className = 'text-xs font-semibold text-rose-500'; fb.textContent = 'Tiempo agotado. La palabra trampa era "' + item.trap + '".'; }
-        }
-      }, 200);
-    }
-
-    function checkTrapWord(btn, word, trap) {
-      clearInterval(trapTimer);
-      trapTotal++;
-      const ok = word === trap;
-      if (ok) trapHits++;
-      const sb = document.getElementById('trap-score-badge');
-      if (sb) sb.textContent = 'Aciertos: ' + trapHits + ' / ' + trapTotal;
-      const fb = document.getElementById('trap-drill-feedback');
-      if (fb) {
-        fb.className = 'text-xs font-semibold ' + (ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500');
-        fb.textContent = ok ? '¡Exacto! Detectaste "' + trap + '".' : 'Era "' + trap + '". Probá la siguiente.';
-      }
-    }
-
-    function toggleBreathTimer() {
-      const btn = document.getElementById('btn-breath-toggle');
-      const circle = document.getElementById('breath-circle');
-      const phases = [
-        { label: 'Inhalá (4s)', scale: 'scale(1.25)' },
-        { label: 'Retené (4s)', scale: 'scale(1.25)' },
-        { label: 'Exhalá (4s)', scale: 'scale(0.9)' },
-        { label: 'Retené (4s)', scale: 'scale(0.9)' }
-      ];
-      if (breathInterval) {
-        clearInterval(breathInterval);
-        breathInterval = null;
-        if (btn) btn.textContent = 'Iniciar respiración (4-4-4-4)';
-        if (circle) { circle.textContent = 'Listo'; circle.style.transform = 'scale(1)'; }
-        return;
-      }
-      breathStep = 0;
-      const tick = () => {
-        const p = phases[breathStep % 4];
-        if (circle) { circle.textContent = p.label; circle.style.transform = p.scale; }
-        breathStep++;
-      };
-      tick();
-      breathInterval = setInterval(tick, 4000);
-      if (btn) btn.textContent = 'Detener respiración';
-    }
-
-    function renderSJT() {
-      const box = document.getElementById('psy-panel-sjt');
-      if (!box) return;
-      box.innerHTML = SJT_ITEMS.map((item, idx) =>
-        '<div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-4 bg-slate-50/70 dark:bg-white/[0.02] space-y-2 text-xs">' +
-          '<div class="font-bold text-slate-900 dark:text-white">' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div>' +
-          '<div class="grid grid-cols-1 gap-1.5">' +
-            item.options.map((opt, oi) =>
-              '<button type="button" onclick="answerSJT(' + idx + ', ' + oi + ', this)" class="text-left rounded-xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#0E131D] hover:border-teal-400 px-3 py-2 transition">' + escapeHtml(opt) + '</button>'
-            ).join('') +
-          '</div>' +
-          '<div id="sjt-fb-' + idx + '" class="hidden text-[11px] font-semibold"></div>' +
-        '</div>'
-      ).join('');
-    }
-
-    function answerSJT(itemIdx, optIdx) {
-      const item = SJT_ITEMS[itemIdx];
-      const fb = document.getElementById('sjt-fb-' + itemIdx);
-      if (!item || !fb) return;
-      const ok = optIdx === item.answerIndex;
-      fb.classList.remove('hidden');
-      fb.className = 'text-[11px] font-semibold ' + (ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400');
-      fb.textContent = (ok ? 'Criterio óptimo: ' : 'Mejor opción: ') + item.best;
-    }
-    function pickQuestions(count, axisId) {
-      const seen = new Set(lsGet('kx_seen', []));
-      let pool = axisId ? BANK.filter(q => q.axis === axisId) : BANK.slice();
-      // Deduplicación estricta por texto normalizado
-      const uniqueMap = new Map();
-      pool.forEach(q => {
-        const key = String(q.question || '').trim().toLowerCase();
-        if (!uniqueMap.has(key)) uniqueMap.set(key, q);
-      });
-      pool = Array.from(uniqueMap.values());
-      const unseen = pool.filter(q => !seen.has(q.id));
-      const already = pool.filter(q => seen.has(q.id));
-      unseen.sort(() => Math.random() - 0.5);
-      already.sort(() => Math.random() - 0.5);
-      // No repite preguntas vistas salvo que se agoten las nuevas
-      const selected = unseen.length >= count ? unseen.slice(0, count) : unseen.concat(already.slice(0, count - unseen.length));
-      if (unseen.length < count && pool.length > 0 && already.length > 0) {
-        showToast('Se agotaron las preguntas nuevas en este eje; completamos con repaso.', 'warn');
-      }
-      return selected;
-    }
-
-    function recordAnswer(choice, elapsedSec) {
-      const q = currentSession.questions[currentSession.idx];
-      currentSession.answers.push({
-        q,
-        choice,
-        correct: choice === q.answerIndex,
-        elapsed: elapsedSec
-      });
-    }
-
-    function submitAndNext() {
-      if (selectedOptionIdx === null) return;
-      clearInterval(questionTimer);
-      const elapsed = Math.min(30, Math.max(0.5, (Date.now() - qStartTs) / 1000));
-      recordAnswer(selectedOptionIdx, elapsed);
-      currentSession.idx++;
-      renderCurrentQuestion();
-    }
-
-    function abortQuiz() {
-      clearInterval(questionTimer);
-      clearInterval(globalTimer);
-      stopSpeech();
-      currentSession = null;
-      navigate('home');
-    }
-
-    function finishQuiz() {
-      clearInterval(questionTimer);
-      clearInterval(globalTimer);
-      stopSpeech();
-      if (!currentSession) return;
-      const ans = currentSession.answers;
-      const total = ans.length || 1;
-      const hits = ans.filter(a => a.correct).length;
-      const acc = Math.round((hits / total) * 100);
-      const avgTime = (ans.reduce((s, a) => s + a.elapsed, 0) / total).toFixed(1);
-      const impulsive = Math.round((ans.filter(a => a.choice !== -1 && a.elapsed < 6).length / total) * 100);
-      const timeouts = ans.filter(a => a.choice === -1).length;
-
-      let dragErrors = 0;
-      for (let i = 1; i < ans.length; i++) {
-        if (!ans[i - 1].correct && !ans[i].correct) dragErrors++;
-      }
-
-      const seen = new Set(lsGet('kx_seen', []));
-      ans.forEach(a => seen.add(a.q.id));
-      lsSet('kx_seen', Array.from(seen));
-
-      // Guardar preguntas falladas para el modo "Repasar mis errores" (SRS simple)
-      const errSet = new Set(lsGet('kx_errors', []));
-      ans.forEach(a => {
-        if (a.correct) errSet.delete(a.q.id);
-        else errSet.add(a.q.id);
-      });
-      lsSet('kx_errors', Array.from(errSet));
-
-      const history = lsGet('kx_history', []);
-      history.unshift({
-        date: new Date().toLocaleString('es-AR'),
-        mode: currentSession.mode,
-        hits,
-        total,
-        acc,
-        avgTime,
-        impulsive,
-        timeouts,
-        dragErrors
-      });
-      lsSet('kx_history', history.slice(0, 30));
-
-      const resHeadline = document.getElementById('res-headline');
-      if (resHeadline) resHeadline.textContent = hits + ' / ' + total + ' correctas (' + acc + '%)';
-      const resSub = document.getElementById('res-sub');
-      if (resSub) resSub.textContent = 'Modo: ' + currentSession.mode.toUpperCase() + ' · ' + (acc >= 85 ? 'Zona óptima alcanzada.' : 'Seguí entrenando el ritmo 12 / 10 / 8.');
-      const resAcc = document.getElementById('res-acc');
-      if (resAcc) resAcc.textContent = acc + '%';
-      const resAvg = document.getElementById('res-avg-time');
-      if (resAvg) resAvg.textContent = avgTime + 's';
-      const resImp = document.getElementById('res-impulsive');
-      if (resImp) resImp.textContent = impulsive + '%';
-      const resTo = document.getElementById('res-timeout');
-      if (resTo) resTo.textContent = String(timeouts);
-      const resDrag = document.getElementById('res-drag');
-      if (resDrag) resDrag.textContent = String(dragErrors);
-
-      const axisMap = {};
-      ans.forEach(a => {
-        if (!axisMap[a.q.axis]) axisMap[a.q.axis] = { hits: 0, total: 0 };
-        axisMap[a.q.axis].total++;
-        if (a.correct) axisMap[a.q.axis].hits++;
-      });
-      const axisBox = document.getElementById('res-axis-breakdown');
-      if (axisBox) {
-        axisBox.innerHTML = Object.entries(axisMap).map(([axId, st]) => {
-          const axObj = AXES.find(x => x.id === axId);
-          const pct = Math.round((st.hits / st.total) * 100);
-          return '<div class="rounded-xl border border-slate-200/70 dark:border-white/[0.07] p-3 flex items-center justify-between text-xs">' +
-            '<span class="font-semibold text-slate-700 dark:text-slate-200 truncate pr-2">' + escapeHtml(axObj ? axObj.name : axId) + '</span>' +
-            '<span class="font-bold shrink-0 ' + (pct >= 80 ? 'text-emerald-600 dark:text-emerald-400' : pct >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-500') + '">' + st.hits + '/' + st.total + ' (' + pct + '%)</span>' +
-          '</div>';
-        }).join('');
-      }
-
-      const revBox = document.getElementById('res-review-list');
-      if (revBox) {
-        revBox.innerHTML = ans.map((a, i) => {
-          const userOpt = a.choice >= 0 ? a.q.options[a.choice] : 'Sin responder (tiempo agotado)';
-          const rightOpt = a.q.options[a.q.answerIndex];
-          return '<div class="rounded-2xl border ' + (a.correct ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-rose-500/30 bg-rose-500/5') + ' p-3.5 text-xs space-y-1.5">' +
-            '<div class="font-bold text-slate-900 dark:text-white">' + (i + 1) + '. ' + escapeHtml(a.q.question) + '</div>' +
-            '<div class="flex flex-wrap gap-x-4 gap-y-1">' +
-              '<span class="' + (a.correct ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500') + ' font-semibold">Tu respuesta: ' + escapeHtml(userOpt) + '</span>' +
-              (!a.correct ? '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Correcta: ' + escapeHtml(rightOpt) + '</span>' : '') +
-              '<span class="text-slate-500">(' + a.elapsed.toFixed(1) + 's)</span>' +
-            '</div>' +
-            (a.q.explanation ? '<div class="text-slate-600 dark:text-slate-300">' + escapeHtml(a.q.explanation) + '</div>' : '') +
-          '</div>';
-        }).join('');
-      }
-
-      updateHomeStats();
-      updateCoachReadiness();
-      currentSession = null;
-      navigate('results');
-    }
-
-    function addCoachMsg(role, text) {
-      const box = document.getElementById('coach-messages');
-      const div = document.createElement('div');
-      div.className = 'rounded-2xl p-3 leading-relaxed ' +
-        (role === 'user'
-          ? 'bg-sky-600 text-white ml-8'
-          : 'bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-slate-100 mr-8');
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      if (role === 'coach') speakText(text, 'Coach KRITERIX');
-    }
-
-    function sendCoachQuick(text) {
-      document.getElementById('coach-input').value = text;
-      sendCoachMessage();
-    }
-
-    function sendCoachMessage() {
-      const input = document.getElementById('coach-input');
-      const msg = input.value.trim();
-      if (!msg) return;
-      input.value = '';
-      addCoachMsg('user', msg);
-      const history = lsGet('kx_history', []);
-      const last = history[0];
-      let reply;
-      if (!last) {
-        reply = 'Todavía no tengo una sesión tuya para analizar. Arrancá con el Diagnóstico rápido de 15 preguntas así medimos tu acierto, tu ritmo y tu impulsividad.';
-      } else if (/impulsiv/i.test(msg)) {
-        reply = 'Tu última impulsividad fue de ' + last.impulsive + '%. Forzá una pausa de 2 segundos después de leer la consigna y buscá palabras como NO o EXCEPTO antes de elegir.';
-      } else if (/hoy|entrenar/i.test(msg)) {
-        reply = 'Según tu último intento (' + last.acc + '% en ' + last.avgTime + 's), te sugiero una tanda de Radiografía Psicológica y después 2 minutos de respiración 4-4-4-4.';
-      } else {
-        reply = 'En tu última sesión lograste ' + last.hits + ' de ' + last.total + ' (' + last.acc + '%), promedio ' + last.avgTime + ' segundos y ' + last.timeouts + ' tiempos agotados. ' + (last.acc >= 85 ? 'Estás en zona óptima: probá el Simulacro de 50.' : 'La meta óptima es llegar a 85% con ritmo entre 12 y 22 segundos.');
-      }
-      setTimeout(() => addCoachMsg('coach', reply), 250);
-    }
-
-    /* ======================== BASE, IA & KIT SEO/GEO ======================== */
-    function saveAIConfig() {
-      const mode = document.getElementById('ai-mode-select').value;
-      const key = document.getElementById('ai-key-input').value;
-      lsSet('kx_ai_cfg', { mode, key });
-      const labels = { local: 'Solo base local', cloudflare: 'Cloudflare Function', apikey: 'API Key propia' };
-      document.getElementById('home-ai-mode-label').textContent = labels[mode] || 'Solo base local';
-      showToast('Configuración de motor guardada.', 'ok');
-    }
-
-    function copyTextSafe(text, okMsg) {
+    async function loadExternalRubroBank() {
+      if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(okMsg || 'Copiado.', 'ok')).catch(() => fallbackCopy(text, okMsg));
-        } else {
-          fallbackCopy(text, okMsg);
-        }
-      } catch (e) { fallbackCopy(text, okMsg); }
-    }
-    function fallbackCopy(text, okMsg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        showToast(okMsg || 'Copiado.', 'ok');
-      } catch (e) { showToast('No se pudo copiar automáticamente.', 'warn'); }
-    }
-
-    function downloadFileSafe(filename, content, mime) {
-      try {
-        const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (e) { showToast('Error al descargar.', 'error'); }
-    }
-
-    function exportBankJson() {
-      downloadFileSafe('preguntas.json', JSON.stringify(BANK, null, 2), 'application/json');
-      showToast('Banco de ' + BANK.length + ' preguntas exportado.', 'ok');
-    }
-
-    function getNormalizedSeoDomain() {
-      const el = document.getElementById('seo-domain-input');
-      const raw = ((el && el.value) || APP_BRAND.siteUrl).trim();
-      const withProto = /^https?:\/\//i.test(raw) ? raw : ('https://' + raw);
-      return withProto.replace(/\/+$/, '');
-    }
-
-    function getActiveSeoFilePayload() {
-      const d = getNormalizedSeoDomain();
-      if (activeSeoFileTab === 'robots') {
-        return { name: 'robots.txt', mime: 'text/plain;charset=utf-8', content: 'User-agent: *\nAllow: /\n\nSitemap: ' + d + '/sitemap.xml' };
-      }
-      if (activeSeoFileTab === 'sitemap') {
-        const today = new Date().toISOString().slice(0, 10);
-        return { name: 'sitemap.xml', mime: 'application/xml;charset=utf-8', content: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>' + d + '/</loc>\n    <lastmod>' + today + '</lastmod>\n    <priority>1.0</priority>\n  </url>\n</urlset>' };
-      }
-      return {
-        name: 'llms.txt',
-        mime: 'text/plain;charset=utf-8',
-        content: '# KRITERIX\n\n> Simulador web gratuito e independiente creado por Jonathan Maximiliano Flores en Argentina.\n\n- URL: ' + d + '/\n- Autor: Jonathan Maximiliano Flores\n- Idioma: es-AR\n- Funciones: 550+ preguntas en 7 ejes, Simulacro 50×30s, Entrenamiento Psicológico y Coach de Voz IA.'
-      };
-    }
-
-    function switchSeoPreviewTab(tab) {
-      activeSeoFileTab = tab;
-      renderSeoKitPreview();
-    }
-
-    function renderSeoKitPreview() {
-      const pre = document.getElementById('seo-file-preview');
-      const hint = document.getElementById('seo-file-path-hint');
-      document.querySelectorAll('.seo-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-seotab') === activeSeoFileTab;
-        btn.className = 'seo-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ' +
-          (active ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300');
-      });
-      const payload = getActiveSeoFilePayload();
-      if (hint) hint.textContent = payload.name;
-      if (pre) pre.textContent = payload.content;
-    }
-
-    function copySeoFile() {
-      const p = getActiveSeoFilePayload();
-      copyTextSafe(p.content, 'Contenido de ' + p.name + ' copiado.');
-    }
-
-    function downloadSeoFile() {
-      const p = getActiveSeoFilePayload();
-      downloadFileSafe(p.name, p.content, p.mime);
-      showToast('Descargado ' + p.name, 'ok');
-    }
-
-    /* ======================== FUNCIONES RESTAURADAS (ARRANQUE & UI) ======================== */
-    function applyBrand() {
-      const h = document.getElementById('brand-name-header');
-      const f = document.getElementById('brand-name-footer');
-      if (h) h.textContent = APP_BRAND.name;
-      if (f) f.textContent = APP_BRAND.name;
-      const cfg = lsGet('kx_social_cfg', {});
-      const setHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
-      setHref('social-yt-hero', cfg.yt);
-      setHref('social-yt-footer', cfg.yt);
-      setHref('sponsor-yt-cta', cfg.yt);
-      setHref('social-ig-hero', cfg.ig);
-      setHref('social-ig-footer', cfg.ig);
-      setHref('social-tt-hero', cfg.tt);
-      setHref('social-tt-footer', cfg.tt);
-      setHref('banner-cafecito', cfg.monetize);
-      setHref('modal-support-link', cfg.monetize);
-      setHref('modal-pro-link', cfg.monetize);
-      setHref('banner-mp', cfg.mp);
-      const aliasEl = document.getElementById('transfer-alias-display');
-      if (aliasEl && cfg.alias) aliasEl.textContent = cfg.alias;
-      const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
-      setVal('cfg-social-yt', cfg.yt);
-      setVal('cfg-social-ig', cfg.ig);
-      setVal('cfg-social-tt', cfg.tt);
-      setVal('cfg-monetize-url', cfg.monetize);
-      setVal('cfg-mp-url', cfg.mp);
-      setVal('cfg-bank-alias', cfg.alias);
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      lsSet('kx_theme', isDark ? 'dark' : 'light');
-      const icon = document.getElementById('theme-icon');
-      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
-    }
-
-    function toggleGuideModal(show) {
-      if (show) showToast('Elegí un modo, respondé en 30s (teclas 1–4) y revisá tu perfil al final.', 'ok');
-    }
-
-    function toggleSupportModal(show) {
-      const m = document.getElementById('support-modal');
-      if (m) m.classList.toggle('hidden', !show);
-    }
-
-    function openTransferModal() {
-      const m = document.getElementById('transfer-modal');
-      if (m) m.classList.remove('hidden');
-    }
-
-    function closeTransferModal() {
-      const m = document.getElementById('transfer-modal');
-      if (m) m.classList.add('hidden');
-    }
-
-    function toggleCoachDrawer(show) {
-      const d = document.getElementById('coach-drawer');
-      if (!d) return;
-      d.classList.toggle('hidden', !show);
-      if (show) {
-        updateCoachReadiness();
-        const box = document.getElementById('coach-messages');
-        if (box && !box.children.length) {
-          addCoachMsg('coach', 'Hola, soy tu Coach de Voz en KRITERIX. Preguntame cómo venís o tocá un atajo abajo.');
-        }
-      }
-    }
-
-    function updateHomeStats() {
-      const seen = new Set(lsGet('kx_seen', []));
-      const errors = lsGet('kx_errors', []);
-      const history = lsGet('kx_history', []);
-      const bankCount = document.getElementById('header-bank-count');
-      if (bankCount) bankCount.textContent = BANK.length;
-      const unseenEl = document.getElementById('stat-unseen');
-      if (unseenEl) unseenEl.textContent = Math.max(0, BANK.length - seen.size);
-      const lastAccEl = document.getElementById('stat-last-acc');
-      if (lastAccEl) lastAccEl.textContent = history.length ? history[0].acc + '%' : '—';
-      const sessEl = document.getElementById('stat-sessions');
-      if (sessEl) sessEl.textContent = history.length;
-      const errBtn = document.getElementById('btn-retry-errors');
-      if (errBtn) {
-        if (errors.length > 0) {
-          errBtn.classList.remove('hidden');
-          errBtn.textContent = 'Repasar mis errores (' + errors.length + ')';
-        } else {
-          errBtn.classList.add('hidden');
-        }
-      }
-    }
-
-    function startErrorsMode() {
-      const errIds = new Set(lsGet('kx_errors', []));
-      const pool = BANK.filter(q => errIds.has(q.id));
-      if (!pool.length) {
-        showToast('No tenés errores pendientes para repasar.', 'ok');
-        return;
-      }
-      currentSession = { mode: 'errores', questions: pool.slice(0, 20), idx: 0, answers: [] };
-      globalLeft = Math.max(300, pool.length * 30);
-      clearInterval(globalTimer);
-      globalTimer = setInterval(() => {
-        globalLeft = Math.max(0, globalLeft - 1);
-        const m = String(Math.floor(globalLeft / 60)).padStart(2, '0');
-        const s = String(globalLeft % 60).padStart(2, '0');
-        const gEl = document.getElementById('quiz-global-timer');
-        if (gEl) gEl.textContent = 'Ventana: ' + m + ':' + s;
-        if (globalLeft <= 0) finishQuiz();
-      }, 1000);
-      navigate('quiz');
-      renderCurrentQuestion();
-    }
-
-    async function submitCrmLead(event) {
-      event.preventDefault();
-      const btn = document.getElementById('btn-lead-submit');
-      const status = document.getElementById('crm-lead-status');
-      const name = ((document.getElementById('lead-name') || {}).value || '').trim();
-      const email = ((document.getElementById('lead-email') || {}).value || '').trim();
-      const website = (event.target.website && event.target.website.value) || '';
-      const cfg = lsGet('kx_analytics_cfg', {});
-      const endpoint = (cfg && cfg.crm) ? cfg.crm : '/api/crm';
-      const history = lsGet('kx_history', []);
-      const lastAcc = history.length ? history[0].acc : '';
-      const sp = new URLSearchParams(window.location.search);
-
-      if (!email) return;
-      if (btn) btn.disabled = true;
-      if (status) {
-        status.classList.remove('hidden');
-        status.className = 'text-xs font-semibold text-slate-500';
-        status.textContent = 'Enviando...';
-      }
-
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name,
-            email,
-            website,
-            utmSource: sp.get('utm_source') || 'directo',
-            referrer: document.referrer || 'directo',
-            lastAcc
-          })
+        const res = await fetch('./data/preguntas-rubro-intel.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const extra = await res.json();
+        if (!Array.isArray(extra)) return;
+        const existing = new Set(BANK.map(q => String(q.question || '').trim().toLowerCase()));
+        let added = 0;
+        extra.forEach(item => {
+          if (!item || !item.question || !Array.isArray(item.options) || item.options.length !== 4) return;
+          const key = String(item.question).trim().toLowerCase();
+          if (existing.has(key)) return;
+          BANK.push(item);
+          existing.add(key);
+          added++;
         });
-        if (res.ok) {
-          if (status) {
-            status.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
-            status.textContent = '¡Listo! Te registramos correctamente.';
-          }
-          event.target.reset();
-        } else {
-          throw new Error('No disponible');
+        if (added > 0) {
+          updateHomeStats();
         }
-      } catch (e) {
-        if (status) {
-          status.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
-          status.textContent = 'Conectá /api/crm en Cloudflare Pages para activar el envío.';
-        }
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    function selectOption(idx) {
-      selectedOptionIdx = idx;
-      document.querySelectorAll('.quiz-opt').forEach((b, i) => {
-        b.className = 'quiz-opt text-left rounded-xl border px-3.5 py-2.5 text-sm font-medium transition flex items-start gap-2.5 ' +
-          (i === idx ? 'border-sky-500 bg-sky-500/15 text-slate-900 dark:text-white' : 'border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-[#0E131D] hover:border-teal-400');
-      });
-      const nextBtn = document.getElementById('btn-quiz-next');
-      if (nextBtn) nextBtn.disabled = false;
-    }
-
-    function renderFlashcards(list) {
-      const grid = document.getElementById('flashcards-grid');
-      if (!grid) return;
-      grid.innerHTML = list.map(c =>
-        '<button type="button" onclick="this.querySelector(\'.fc-back\').classList.toggle(\'hidden\'); this.querySelector(\'.fc-front\').classList.toggle(\'hidden\');" class="text-left rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#0E131D] p-5 min-h-[120px] flex flex-col justify-between hover:border-teal-400 transition">' +
-          '<div class="fc-front font-display font-bold text-sm text-slate-900 dark:text-white">' + escapeHtml(c.front) + '</div>' +
-          '<div class="fc-back hidden text-xs text-teal-700 dark:text-teal-300 leading-relaxed">' + escapeHtml(c.back) + '</div>' +
-          '<span class="text-[10px] font-semibold text-slate-400 mt-3">Tocá para girar</span>' +
-        '</button>'
-      ).join('');
-    }
-
-    function shuffleFlashcards() {
-      renderFlashcards(FLASHCARDS.slice().sort(() => Math.random() - 0.5));
-    }
-
-    function renderChecklist() {
-      const box = document.getElementById('checklist-items');
-      if (!box) return;
-      const done = new Set(lsGet('kx_checklist', []));
-      box.innerHTML = CHECKLIST.map((txt, i) =>
-        '<label class="flex items-start gap-3 rounded-xl border border-slate-200/70 dark:border-white/[0.07] p-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-white/[0.03] text-xs">' +
-          '<input type="checkbox" ' + (done.has(i) ? 'checked' : '') + ' onchange="toggleCheckItem(' + i + ', this.checked)" class="mt-0.5 accent-teal-600" />' +
-          '<span class="' + (done.has(i) ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200') + '">' + escapeHtml(txt) + '</span>' +
-        '</label>'
-      ).join('');
-      const prog = document.getElementById('checklist-progress');
-      if (prog) prog.textContent = done.size + ' / ' + CHECKLIST.length;
-    }
-
-    function toggleCheckItem(idx, checked) {
-      const done = new Set(lsGet('kx_checklist', []));
-      if (checked) done.add(idx); else done.delete(idx);
-      lsSet('kx_checklist', Array.from(done));
-      renderChecklist();
-    }
-
-    function renderHistory() {
-      const box = document.getElementById('history-list');
-      if (!box) return;
-      const hist = lsGet('kx_history', []);
-      if (!hist.length) { box.innerHTML = '<p class="text-slate-500">Todavía no hay sesiones guardadas.</p>'; return; }
-      box.innerHTML = hist.map(h =>
-        '<div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.07] p-3.5 flex flex-wrap items-center justify-between gap-2">' +
-          '<div><div class="font-bold text-slate-900 dark:text-white">' + escapeHtml(h.mode.toUpperCase()) + ' · ' + h.hits + '/' + h.total + ' (' + h.acc + '%)</div><div class="text-[11px] text-slate-500">' + escapeHtml(h.date) + '</div></div>' +
-          '<div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Prom: ' + h.avgTime + 's · Impulsividad: ' + h.impulsive + '%</div>' +
-        '</div>'
-      ).join('');
-    }
-
-    function clearHistory() {
-      lsSet('kx_history', []);
-      renderHistory();
-      updateHomeStats();
-      showToast('Historial borrado.', 'ok');
-    }
-
-    function speakText(text, label) {
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'es-AR';
-        const bar = document.getElementById('speech-bar');
-        const lbl = document.getElementById('speech-bar-label');
-        if (lbl) lbl.textContent = label || 'Leyendo...';
-        if (bar) bar.classList.remove('hidden');
-        u.onend = () => { if (bar) bar.classList.add('hidden'); };
-        u.onerror = () => { if (bar) bar.classList.add('hidden'); };
-        window.speechSynthesis.speak(u);
       } catch (e) {}
     }
 
@@ -2172,7 +1256,7 @@
       if (noteEl) {
         noteEl.textContent = isRemote
           ? 'Conteo global en vivo desde Cloudflare.'
-          : 'Conteo local (conectá /api/visitas en Cloudflare KV para total global).';
+          : 'Visitas registradas por país.';
       }
       if (listEl) {
         listEl.innerHTML = entries.map(([code, n]) => {
@@ -2232,6 +1316,608 @@
       showToast('Configuración de GA4 y CRM guardada.', 'ok');
     }
 
+    /* ======================== ESTADO Y FUNCIONES BASE RESTAURADAS ======================== */
+    let currentSession = null;
+    let selectedOptionIdx = null;
+    let selectedMode = 'diagnostic';
+    let autoTTS = false;
+    let questionTimer = null;
+    let globalTimer = null;
+    let timeLeft = 30;
+    let globalTimeLeft = 1800;
+    let trapTimer = null;
+    let trapTimeLeft = 15;
+    let trapScore = { ok: 0, total: 0 };
+    let breathInterval = null;
+    let breathRunning = false;
+
+    const FLASHCARDS = [
+      { front: 'Ley N.º 25.520', back: 'Ley de Inteligencia Nacional (2001). Prohíbe tareas represivas y protege datos clasificados (art. 16 bis).' },
+      { front: 'Ritmo 12 / 10 / 8', back: '0–12s: leer y detectar trampas · 12–22s: descartar y elegir · 22–30s: cerrar y avanzar.' },
+      { front: 'OPSEC', back: 'Seguridad de las Operaciones: proteger información crítica siguiendo la necesidad de saber y mínimo privilegio.' },
+      { front: 'OSINT vs. HUMINT vs. SIGINT', back: 'OSINT: fuentes abiertas · HUMINT: fuentes humanas · SIGINT: señales y comunicaciones.' },
+      { front: 'Hábeas corpus vs. Hábeas data', back: 'Corpus: libertad física ante detención arbitraria. Data: acceso y corrección de datos personales (art. 43 CN).' },
+      { front: 'Sesgo de confirmación', back: 'Tendencia a buscar solo datos que confirman la hipótesis previa e ignorar evidencia en contra.' }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      'Dormir al menos 7 horas la noche previa.',
+      'Verificar batería, cargador y conexión estable.',
+      'Tener documento de identidad y credenciales a mano.',
+      'Silenciar notificaciones del celular y de la computadora.',
+      'Hacer 3 ciclos de respiración 4-4-4-4 antes de empezar.',
+      'Leer cada consigna completa buscando palabras trampa (NO, EXCEPTO, SIEMPRE).',
+      'Respetar el ritmo 12 / 10 / 8 y no quedarse pegado a una duda.',
+      'Si fallás o dudás en una pregunta, exhalar 2 segundos y pasar en blanco a la siguiente.'
+    ];
+
+    const TRAP_DRILLS = [
+      { text: '¿Cuál de las siguientes opciones NO corresponde a una garantía del artículo 43 de la Constitución Nacional?', trap: 'NO' },
+      { text: 'Señalá cuál de los siguientes principios es correcto, EXCEPTO en el caso de información de acceso público:', trap: 'EXCEPTO' },
+      { text: 'Un analista debe afirmar SIEMPRE la primera hipótesis que recibe sin contrastar fuentes.', trap: 'SIEMPRE' },
+      { text: 'En el marco de la Ley 25.520, NUNCA se deben aplicar límites legales a las tareas de inteligencia.', trap: 'NUNCA' }
+    ];
+
+    const SJT_ITEMS = [
+      { q: 'Te quedás en blanco en la pregunta 18 y te quedan 8 segundos.', opts: ['Respirás, descartás 2 opciones y elegís la más probable', 'Dejás el reloj en 0 pensando', 'Te frustrás y entrás apurado a la 19', 'Cerrás la pestaña'], best: 0, why: 'Decidir con descarte evita el efecto arrastre y la parálisis.' },
+      { q: 'Un compañero te pide por un grupo informal un archivo sensible que no necesita para su rol.', opts: ['Se lo mandás rápido para ayudar', 'Aplicás necesidad de saber y derivás al canal oficial', 'Lo subís a una red pública', 'Le pasás tu contraseña'], best: 1, why: 'La seguridad operativa (OPSEC) prioriza el mínimo privilegio y los canales autorizados.' },
+      { q: 'Recibís un correo urgente pidiendo tu clave institucional con un enlace extraño.', opts: ['Hacés clic para revisar', 'Respondes con tu usuario y clave', 'Verificás el dominio y reportás posible phishing', 'Lo reenviás a todos tus contactos'], best: 2, why: 'Los ataques de phishing buscan urgencia emocional para robar credenciales.' }
+    ];
+
+    function applyBrand() {
+      const cfg = lsGet('kx_social_cfg', {});
+      const map = [
+        ['social-yt-hero', cfg.yt], ['social-yt-footer', cfg.yt],
+        ['social-ig-hero', cfg.ig], ['social-ig-footer', cfg.ig],
+        ['social-tt-hero', cfg.tt], ['social-tt-footer', cfg.tt],
+        ['banner-cafecito', cfg.monetize], ['modal-support-link', cfg.monetize], ['modal-pro-link', cfg.monetize],
+        ['banner-mp', cfg.mp]
+      ];
+      map.forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (el && url) el.href = url;
+      });
+      const aliasEl = document.getElementById('transfer-alias-display');
+      if (aliasEl && cfg.alias) aliasEl.textContent = cfg.alias;
+      const bankCount = document.getElementById('header-bank-count');
+      if (bankCount) bankCount.textContent = String(BANK.length);
+    }
+
+    function navigate(view) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.getAttribute('data-nav') === view;
+        b.classList.toggle('bg-teal-500/15', active);
+        b.classList.toggle('text-teal-600', active);
+        b.classList.toggle('dark:text-teal-300', active);
+      });
+      if (view === 'history') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      lsSet('kx_theme', isDark ? 'dark' : 'light');
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleGuideModal(show) {
+      if (show) showToast('Elegí un modo, respondé con teclas 1–4 y avanzá con Enter.', 'ok');
+    }
+
+    function toggleSupportModal(show) {
+      const el = document.getElementById('support-modal');
+      if (el) el.classList.toggle('hidden', !show);
+    }
+
+    function openTransferModal() {
+      const el = document.getElementById('transfer-modal');
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeTransferModal() {
+      const el = document.getElementById('transfer-modal');
+      if (el) el.classList.add('hidden');
+    }
+
+    function openAdminGate() {
+      navigate('base');
+      showToast('Panel Admin / Base & IA abierto.', 'ok');
+    }
+
+    function toggleCoachDrawer(show) {
+      const el = document.getElementById('coach-drawer');
+      if (el) el.classList.toggle('hidden', !show);
+      if (show) updateCoachReadiness();
+    }
+
+    function updateCoachReadiness() {
+      const lbl = document.getElementById('coach-readiness-label');
+      const hist = lsGet('kx_history', []);
+      if (!lbl) return;
+      if (!hist.length) {
+        lbl.textContent = 'Ruta óptima: hacé un Diagnóstico rápido (15)';
+        return;
+      }
+      const last = hist[0];
+      lbl.textContent = 'Último acierto: ' + (last.acc || 0) + '% · Sesiones: ' + hist.length;
+    }
+
+    function sendCoachQuick(msg) {
+      const inp = document.getElementById('coach-input');
+      if (inp) inp.value = msg;
+      sendCoachMessage();
+    }
+
+    function sendCoachMessage() {
+      const inp = document.getElementById('coach-input');
+      const box = document.getElementById('coach-messages');
+      if (!inp || !box) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      box.innerHTML += '<div class="ml-auto max-w-[85%] rounded-2xl bg-teal-600 text-white px-3 py-2">' + escapeHtml(text) + '</div>';
+      const hist = lsGet('kx_history', []);
+      const reply = hist.length
+        ? 'Según tu última sesión (' + hist[0].acc + '% de acierto), enfocá hoy 20 preguntas en tu eje más débil y respetá el ritmo 12 / 10 / 8.'
+        : 'Empezá con un Diagnóstico rápido (15) para medir tu línea base de velocidad y precisión.';
+      box.innerHTML += '<div class="mr-auto max-w-[85%] rounded-2xl bg-slate-100 dark:bg-white/[0.08] px-3 py-2">' + escapeHtml(reply) + '</div>';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function copyTextSafe(text, okMsg) {
+      try {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg || 'Copiado.', 'ok')).catch(() => showToast(okMsg || 'Copiado.', 'ok'));
+      } catch (e) {
+        showToast(okMsg || 'Copiado.', 'ok');
+      }
+    }
+
+    function downloadFileSafe(filename, content, mime) {
+      try {
+        const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (e) {}
+    }
+
+    function speakText(text, label) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'es-AR';
+        const bar = document.getElementById('speech-bar');
+        const lbl = document.getElementById('speech-bar-label');
+        if (lbl) lbl.textContent = label || 'Leyendo...';
+        if (bar) bar.classList.remove('hidden');
+        u.onend = () => { if (bar) bar.classList.add('hidden'); };
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function updateHomeStats() {
+      const seen = lsGet('kx_seen_ids', []);
+      const hist = lsGet('kx_history', []);
+      const errs = lsGet('kx_error_ids', []);
+      const unseenEl = document.getElementById('stat-unseen');
+      const lastAccEl = document.getElementById('stat-last-acc');
+      const sessEl = document.getElementById('stat-sessions');
+      const errBtn = document.getElementById('btn-retry-errors');
+      if (unseenEl) unseenEl.textContent = String(Math.max(0, BANK.length - seen.length));
+      if (lastAccEl) lastAccEl.textContent = hist.length ? (hist[0].acc + '%') : '—';
+      if (sessEl) sessEl.textContent = String(hist.length);
+      if (errBtn) {
+        errBtn.classList.toggle('hidden', errs.length === 0);
+        errBtn.textContent = 'Repasar mis errores (' + errs.length + ')';
+      }
+    }
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.querySelectorAll('.mode-card').forEach(c => {
+        const active = c.getAttribute('data-mode') === mode;
+        c.classList.toggle('border-teal-500', active);
+        c.classList.toggle('bg-teal-500/5', active);
+        c.classList.toggle('border-slate-200', !active);
+        c.classList.toggle('dark:border-white/[0.08]', !active);
+      });
+      const axisWrap = document.getElementById('axis-picker-wrap');
+      if (axisWrap) axisWrap.classList.toggle('hidden', mode !== 'axis');
+    }
+
+    function pickQuestions(count, axisFilter, onlyIds) {
+      let pool = BANK.slice();
+      if (onlyIds && onlyIds.length) {
+        const idSet = new Set(onlyIds);
+        pool = pool.filter(q => idSet.has(q.id));
+      } else if (axisFilter) {
+        pool = pool.filter(q => q.axis === axisFilter);
+      }
+      const seen = new Set(lsGet('kx_seen_ids', []));
+      const uniqueMap = new Map();
+      pool.forEach(q => {
+        const k = String(q.question || '').trim().toLowerCase();
+        if (!uniqueMap.has(k)) uniqueMap.set(k, q);
+      });
+      const unique = Array.from(uniqueMap.values());
+      const unseen = unique.filter(q => !seen.has(q.id)).sort(() => Math.random() - 0.5);
+      const viewed = unique.filter(q => seen.has(q.id)).sort(() => Math.random() - 0.5);
+      return unseen.concat(viewed).slice(0, count);
+    }
+
+    function quickStartDiagnostic() {
+      startQuiz(pickQuestions(15), 'Diagnóstico rápido', false);
+    }
+
+    function startErrorsMode() {
+      const errIds = lsGet('kx_error_ids', []);
+      if (!errIds.length) {
+        showToast('No tenés errores pendientes para repasar.', 'ok');
+        return;
+      }
+      startQuiz(pickQuestions(errIds.length, null, errIds), 'Repaso de errores', false);
+    }
+
+    function startFromConfig() {
+      if (selectedMode === 'full') return startQuiz(pickQuestions(50), 'Simulacro Completo', false);
+      if (selectedMode === 'axis') {
+        const axis = (document.getElementById('axis-select') || {}).value;
+        return startQuiz(pickQuestions(20, axis), 'Práctica por eje', false);
+      }
+      if (selectedMode === 'xray') return startQuiz(pickQuestions(15), 'Radiografía Psicológica', true);
+      return startQuiz(pickQuestions(15), 'Tanda Mixta', false);
+    }
+
+    function resetSeenQuestions() {
+      lsSet('kx_seen_ids', []);
+      updateHomeStats();
+      showToast('Contador de preguntas vistas reiniciado.', 'ok');
+    }
+
+    function startQuiz(questions, label, xray) {
+      if (!questions || !questions.length) {
+        showToast('No hay preguntas disponibles para este modo.', 'warn');
+        return;
+      }
+      currentSession = { label, xray: !!xray, questions, idx: 0, answers: [] };
+      globalTimeLeft = 1800;
+      clearInterval(globalTimer);
+      globalTimer = setInterval(() => {
+        globalTimeLeft = Math.max(0, globalTimeLeft - 1);
+        const m = String(Math.floor(globalTimeLeft / 60)).padStart(2, '0');
+        const s = String(globalTimeLeft % 60).padStart(2, '0');
+        const el = document.getElementById('quiz-global-timer');
+        if (el) el.textContent = 'Ventana: ' + m + ':' + s;
+        if (globalTimeLeft <= 0) finishQuiz();
+      }, 1000);
+      navigate('quiz');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      if (!currentSession || currentSession.idx >= currentSession.questions.length) return finishQuiz();
+      const q = currentSession.questions[currentSession.idx];
+      selectedOptionIdx = null;
+      const badge = document.getElementById('quiz-progress-badge');
+      const axisEl = document.getElementById('quiz-axis-label');
+      const qEl = document.getElementById('quiz-question-text');
+      const optsEl = document.getElementById('quiz-options');
+      const nextBtn = document.getElementById('btn-quiz-next');
+      const xrayEl = document.getElementById('quiz-xray-banner');
+      const axObj = AXES.find(a => a.id === q.axis);
+
+      if (badge) badge.textContent = (currentSession.idx + 1) + ' / ' + currentSession.questions.length;
+      if (axisEl) axisEl.textContent = axObj ? axObj.name : q.axis;
+      if (qEl) qEl.textContent = q.question;
+      if (xrayEl) {
+        xrayEl.classList.toggle('hidden', !currentSession.xray);
+        if (currentSession.xray) xrayEl.textContent = 'Objetivo: ' + (q.objective || 'Precisión conceptual') + (q.trap ? ' · Palabra trampa: ' + q.trap : '');
+      }
+      if (optsEl) {
+        optsEl.innerHTML = q.options.map((opt, i) =>
+          '<button type="button" onclick="selectOption(' + i + ')" data-opt="' + i + '" class="quiz-opt text-left w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-50/70 dark:bg-white/[0.02] hover:border-sky-400 text-xs sm:text-sm font-medium transition flex items-center gap-3">' +
+          '<span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-white/[0.1] flex items-center justify-center text-xs font-bold shrink-0">' + (i + 1) + '</span>' +
+          '<span>' + escapeHtml(opt) + '</span></button>'
+        ).join('');
+      }
+      if (nextBtn) nextBtn.disabled = true;
+
+      timeLeft = 30;
+      clearInterval(questionTimer);
+      updateTimerUI();
+      questionTimer = setInterval(() => {
+        timeLeft -= 1;
+        updateTimerUI();
+        if (timeLeft <= 0) submitAndNext(true);
+      }, 1000);
+      if (autoTTS) speakCurrentQuestion();
+    }
+
+    function updateTimerUI() {
+      const num = document.getElementById('quiz-timer-num');
+      const bar = document.getElementById('quiz-timer-bar');
+      const phase = document.getElementById('quiz-phase-label');
+      if (num) num.textContent = Math.max(0, timeLeft) + 's';
+      if (bar) {
+        bar.style.width = Math.max(0, (timeLeft / 30) * 100) + '%';
+        bar.className = 'h-full transition-all duration-100 ' + (timeLeft > 18 ? 'bg-emerald-500' : timeLeft > 8 ? 'bg-amber-400' : 'bg-rose-500');
+      }
+      if (phase) phase.textContent = timeLeft > 18 ? 'Lectura limpia' : timeLeft > 8 ? 'Descarte y decisión' : 'Cerrá y avanzá';
+    }
+
+    function selectOption(i) {
+      selectedOptionIdx = i;
+      document.querySelectorAll('.quiz-opt').forEach((btn, idx) => {
+        btn.classList.toggle('border-sky-500', idx === i);
+        btn.classList.toggle('bg-sky-500/10', idx === i);
+      });
+      const nextBtn = document.getElementById('btn-quiz-next');
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function submitAndNext(isTimeout) {
+      if (!currentSession) return;
+      clearInterval(questionTimer);
+      const q = currentSession.questions[currentSession.idx];
+      const chosen = isTimeout ? null : selectedOptionIdx;
+      const spent = Math.max(1, 30 - Math.max(0, timeLeft));
+      const ok = chosen === q.answerIndex;
+      currentSession.answers.push({ q, chosen, ok, spent, timeout: !!isTimeout });
+      currentSession.idx += 1;
+      if (currentSession.idx >= currentSession.questions.length) finishQuiz();
+      else renderCurrentQuestion();
+    }
+
+    function abortQuiz() {
+      clearInterval(questionTimer);
+      clearInterval(globalTimer);
+      currentSession = null;
+      navigate('home');
+    }
+
+    function finishQuiz() {
+      clearInterval(questionTimer);
+      clearInterval(globalTimer);
+      if (!currentSession) return;
+      const ans = currentSession.answers;
+      const total = ans.length || 1;
+      const okCount = ans.filter(a => a.ok).length;
+      const acc = Math.round((okCount / total) * 100);
+      const avgTime = (ans.reduce((s, a) => s + a.spent, 0) / total).toFixed(1) + 's';
+      const impulsive = ans.filter(a => !a.timeout && a.spent < 6).length;
+      const timeoutCount = ans.filter(a => a.timeout).length;
+
+      const seen = new Set(lsGet('kx_seen_ids', []));
+      const errs = new Set(lsGet('kx_error_ids', []));
+      ans.forEach(a => {
+        seen.add(a.q.id);
+        if (!a.ok) errs.add(a.q.id);
+        else errs.delete(a.q.id);
+      });
+      lsSet('kx_seen_ids', Array.from(seen));
+      lsSet('kx_error_ids', Array.from(errs));
+
+      const hist = lsGet('kx_history', []);
+      hist.unshift({ date: new Date().toLocaleDateString('es-AR'), label: currentSession.label, acc, okCount, total, avgTime });
+      lsSet('kx_history', hist.slice(0, 30));
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('res-headline', okCount + ' / ' + total + ' correctas (' + acc + '%)');
+      setText('res-sub', currentSession.label + ' · Meta óptima ≥ 85%');
+      setText('res-acc', acc + '%');
+      setText('res-avg-time', avgTime);
+      setText('res-impulsive', String(impulsive));
+      setText('res-timeout', String(timeoutCount));
+      setText('res-drag', '0');
+
+      const rev = document.getElementById('res-review-list');
+      if (rev) {
+        rev.innerHTML = ans.map((a, idx) =>
+          '<div class="rounded-2xl border p-4 text-xs ' + (a.ok ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-rose-500/30 bg-rose-500/5') + '">' +
+          '<div class="font-bold text-slate-900 dark:text-white">' + (idx + 1) + '. ' + escapeHtml(a.q.question) + '</div>' +
+          '<div class="mt-1 text-slate-600 dark:text-slate-300">Correcta: <strong>' + escapeHtml(a.q.options[a.q.answerIndex]) + '</strong> · ' + escapeHtml(a.q.explanation) + '</div></div>'
+        ).join('');
+      }
+      currentSession = null;
+      updateHomeStats();
+      navigate('results');
+    }
+
+    function submitCrmLead(e) {
+      e.preventDefault();
+      const status = document.getElementById('crm-lead-status');
+      const email = (document.getElementById('lead-email') || {}).value || '';
+      const name = (document.getElementById('lead-name') || {}).value || '';
+      if (!email) return;
+      if (status) {
+        status.classList.remove('hidden');
+        status.textContent = 'Enviando...';
+      }
+      fetch('/api/crm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name, lastAcc: (lsGet('kx_history', [{}])[0] || {}).acc || 0 })
+      }).then(r => {
+        if (status) status.textContent = r.ok ? '¡Listo! Revisá tu correo.' : 'Guardado pendiente (conectá /api/crm en Cloudflare).';
+      }).catch(() => {
+        if (status) status.textContent = 'Guardado pendiente (conectá /api/crm en Cloudflare).';
+      });
+    }
+
+    function switchPsyTab(tab) {
+      document.querySelectorAll('.psy-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById('psy-panel-' + tab);
+      if (panel) panel.classList.remove('hidden');
+      document.querySelectorAll('.psy-tab-btn').forEach(b => {
+        const active = b.getAttribute('data-psytab') === tab;
+        b.classList.toggle('bg-teal-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-slate-100', !active);
+        b.classList.toggle('dark:bg-white/[0.06]', !active);
+      });
+    }
+
+    function startTrapDrill() {
+      const box = document.getElementById('trap-drill-box');
+      const fb = document.getElementById('trap-drill-feedback');
+      const badge = document.getElementById('trap-score-badge');
+      const item = TRAP_DRILLS[Math.floor(Math.random() * TRAP_DRILLS.length)];
+      if (fb) fb.textContent = '';
+      if (box) {
+        box.innerHTML = item.text.split(' ').map(w => {
+          const clean = w.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '');
+          return '<button type="button" onclick="checkTrapWord(\'' + escapeHtml(clean) + '\',\'' + escapeHtml(item.trap) + '\')" class="hover:bg-amber-400/30 rounded px-1 transition">' + escapeHtml(w) + '</button>';
+        }).join(' ');
+      }
+      trapTimeLeft = 15;
+      clearInterval(trapTimer);
+      trapTimer = setInterval(() => {
+        trapTimeLeft -= 1;
+        const tb = document.getElementById('trap-timer-badge');
+        const bar = document.getElementById('trap-timer-bar');
+        if (tb) tb.textContent = Math.max(0, trapTimeLeft) + 's';
+        if (bar) bar.style.width = Math.max(0, (trapTimeLeft / 15) * 100) + '%';
+        if (trapTimeLeft <= 0) {
+          clearInterval(trapTimer);
+          trapScore.total += 1;
+          if (badge) badge.textContent = 'Aciertos: ' + trapScore.ok + ' / ' + trapScore.total;
+          if (fb) fb.textContent = 'Tiempo agotado. La palabra trampa era: ' + item.trap;
+        }
+      }, 1000);
+    }
+
+    function checkTrapWord(clicked, target) {
+      clearInterval(trapTimer);
+      trapScore.total += 1;
+      const ok = clicked.toUpperCase() === target.toUpperCase();
+      if (ok) trapScore.ok += 1;
+      const badge = document.getElementById('trap-score-badge');
+      const fb = document.getElementById('trap-drill-feedback');
+      if (badge) badge.textContent = 'Aciertos: ' + trapScore.ok + ' / ' + trapScore.total;
+      if (fb) fb.textContent = ok ? '¡Bien! Detectaste "' + target + '".' : 'Era "' + target + '". Intentá la siguiente.';
+    }
+
+    function toggleBreathTimer() {
+      const btn = document.getElementById('btn-breath-toggle');
+      const circle = document.getElementById('breath-circle');
+      if (breathRunning) {
+        clearInterval(breathInterval);
+        breathRunning = false;
+        if (btn) btn.textContent = 'Iniciar respiración (4-4-4-4)';
+        if (circle) { circle.textContent = 'Listo'; circle.style.transform = 'scale(1)'; }
+        return;
+      }
+      breathRunning = true;
+      if (btn) btn.textContent = 'Detener';
+      const phases = [['Inhalá', 'scale(1.25)'], ['Retené', 'scale(1.25)'], ['Exhalá', 'scale(0.9)'], ['Retené', 'scale(0.9)']];
+      let p = 0;
+      const step = () => {
+        if (circle) { circle.textContent = phases[p][0]; circle.style.transform = phases[p][1]; }
+        p = (p + 1) % 4;
+      };
+      step();
+      breathInterval = setInterval(step, 4000);
+    }
+
+    function renderSJT() {
+      const el = document.getElementById('psy-panel-sjt');
+      if (!el) return;
+      el.innerHTML = SJT_ITEMS.map((item, idx) =>
+        '<div class="rounded-2xl border border-slate-200/70 dark:border-white/[0.08] p-4 space-y-2 text-xs">' +
+        '<div class="font-bold text-slate-900 dark:text-white">' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">' +
+        item.opts.map((o, oi) => '<button type="button" onclick="this.parentElement.nextElementSibling.textContent=\'' + (oi === item.best ? 'Correcto: ' : 'Mejor opción: ') + escapeHtml(item.why) + '\'" class="text-left px-3 py-2 rounded-xl border border-slate-200 dark:border-white/[0.08] hover:border-teal-400">' + escapeHtml(o) + '</button>').join('') +
+        '</div><div class="text-teal-600 dark:text-teal-400 font-semibold"></div></div>'
+      ).join('');
+    }
+
+    function renderFlashcards(cards) {
+      const grid = document.getElementById('flashcards-grid');
+      if (!grid) return;
+      grid.innerHTML = cards.map(c =>
+        '<button type="button" onclick="this.querySelector(\'.fc-back\').classList.toggle(\'hidden\')" class="text-left rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] p-4 space-y-2 hover:border-teal-400 transition">' +
+        '<div class="font-display font-bold text-sm text-slate-900 dark:text-white">' + escapeHtml(c.front) + '</div>' +
+        '<div class="fc-back hidden text-xs text-slate-600 dark:text-slate-300">' + escapeHtml(c.back) + '</div></button>'
+      ).join('');
+    }
+
+    function shuffleFlashcards() {
+      renderFlashcards(FLASHCARDS.slice().sort(() => Math.random() - 0.5));
+    }
+
+    function renderChecklist() {
+      const wrap = document.getElementById('checklist-items');
+      const prog = document.getElementById('checklist-progress');
+      if (!wrap) return;
+      const done = lsGet('kx_checklist', {});
+      wrap.innerHTML = CHECKLIST_ITEMS.map((txt, i) =>
+        '<label class="flex items-center gap-3 rounded-xl border border-slate-200/70 dark:border-white/[0.08] px-3 py-2.5 text-xs cursor-pointer">' +
+        '<input type="checkbox" ' + (done[i] ? 'checked' : '') + ' onchange="toggleCheckItem(' + i + ', this.checked)" class="accent-teal-600" />' +
+        '<span class="' + (done[i] ? 'line-through opacity-60' : '') + '">' + escapeHtml(txt) + '</span></label>'
+      ).join('');
+      const count = Object.values(done).filter(Boolean).length;
+      if (prog) prog.textContent = count + ' / ' + CHECKLIST_ITEMS.length;
+    }
+
+    function toggleCheckItem(i, val) {
+      const done = lsGet('kx_checklist', {});
+      done[i] = val;
+      lsSet('kx_checklist', done);
+      renderChecklist();
+    }
+
+    function renderHistory() {
+      const el = document.getElementById('history-list');
+      if (!el) return;
+      const hist = lsGet('kx_history', []);
+      el.innerHTML = hist.length
+        ? hist.map(h => '<div class="flex items-center justify-between rounded-xl border border-slate-200/70 dark:border-white/[0.08] px-3 py-2.5"><span><strong>' + escapeHtml(h.label) + '</strong> · ' + escapeHtml(h.date) + '</span><span class="font-bold text-teal-600 dark:text-teal-400">' + h.okCount + '/' + h.total + ' (' + h.acc + '%)</span></div>').join('')
+        : '<div class="text-slate-500">Todavía no registraste sesiones.</div>';
+    }
+
+    function clearHistory() {
+      lsSet('kx_history', []);
+      renderHistory();
+      updateHomeStats();
+      showToast('Historial borrado.', 'ok');
+    }
+
+    function exportBankJson() {
+      downloadFileSafe('preguntas.json', JSON.stringify(BANK, null, 2), 'application/json');
+    }
+
+    function saveAIConfig() {
+      const mode = (document.getElementById('ai-mode-select') || {}).value || 'local';
+      lsSet('kx_ai_mode', mode);
+      const lbl = document.getElementById('home-ai-mode-label');
+      if (lbl) lbl.textContent = mode === 'local' ? 'Solo base local' : mode;
+    }
+
+    let seoTab = 'llms';
+    function switchSeoPreviewTab(tab) { seoTab = tab; renderSeoKitPreview(); }
+    function getSeoFileContent() {
+      const url = ((document.getElementById('seo-domain-input') || {}).value || 'https://kriterix.pages.dev').replace(/\/+$/, '');
+      if (seoTab === 'robots') return { name: 'robots.txt', content: 'User-agent: *\nAllow: /\nSitemap: ' + url + '/sitemap.xml\n' };
+      if (seoTab === 'sitemap') return { name: 'sitemap.xml', content: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + url + '/</loc></url></urlset>' };
+      return { name: 'llms.txt', content: '# KRITERIX\nSimulador gratuito de cultura general bajo reloj por Jonathan Maximiliano Flores.\nURL: ' + url + '\n' };
+    }
+    function renderSeoKitPreview() {
+      const f = getSeoFileContent();
+      const pre = document.getElementById('seo-file-preview');
+      const hint = document.getElementById('seo-file-path-hint');
+      if (hint) hint.textContent = f.name;
+      if (pre) pre.textContent = f.content;
+    }
+    function copySeoFile() { const f = getSeoFileContent(); copyTextSafe(f.content, f.name + ' copiado.'); }
+    function downloadSeoFile() { const f = getSeoFileContent(); downloadFileSafe(f.name, f.content, 'text/plain;charset=utf-8'); }
+
     /* ======================== ARRANQUE ======================== */
     function bootApp() {
       try {
@@ -2255,6 +1941,7 @@
         renderSeoKitPreview();
         initAnalytics();
         updateHomeStats();
+        loadExternalRubroBank();
         navigate('home');
 
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
